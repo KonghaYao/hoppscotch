@@ -72,4 +72,6 @@ suite 3178 web_browser.py
 suite 3178 web_requests_browser.py
 suite 3178 web_tabs_browser.py
 suite 3178 web_navigation_browser.py
+suite 3178 web_socketio_browser.py
+suite 3178 web_mqtt_browser.py
 suite 3176 admin_actions_browser.py

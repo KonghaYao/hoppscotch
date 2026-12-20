@@ -43,7 +43,9 @@ import dashboard from '~icons/lucide/layout-dashboard?raw';
 import user from '~icons/lucide/user?raw';
 import users from '~icons/lucide/users?raw';
 import settings from '~icons/lucide/settings?raw';
-import logo from '../../public/logo.svg?inline';
+import logoSource from '/logo.svg?raw';
+
+const logo = 'data:image/svg+xml,' + encodeURIComponent(logoSource);
 
 const t = useI18n();
 const route = useRoute();

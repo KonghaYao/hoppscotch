@@ -40,6 +40,8 @@ mise exec -- python3 -m venv packages/hoppscotch-nsh/.nsh/venv
 . packages/hoppscotch-nsh/.nsh/venv/bin/activate
 python3 -m pip install playwright==1.62.0 websockets==16.0
 python3 -m playwright install chromium
+npm install --prefix packages/hoppscotch-nsh/.nsh/socket --ignore-scripts socket.io@4.8.1
+export NODE_PATH="$PWD/packages/hoppscotch-nsh/.nsh/socket/node_modules"
 export DATABASE_URL=postgresql://localhost/postgres
 mise run test:e2e
 ```
@@ -48,4 +50,4 @@ mise run test:e2e
 
 To compare the old web build, run [tests/run.sh](../hoppscotch-backend/rust/tests/run.sh) with `tests/web_requests_browser.py`, a fresh test database, `PORT=3178`, `WEB_DIST` pointing to the old build, `WEB_TRACE` set to an absolute output filename, and both `WEB_ORIGINAL=1` and `WEB_GRAPHQL_JSON=1`. This changes only the GraphQL response media type for the reference editor. Set `WEB_BASELINE` to that file for `mise run test:e2e` to override the checked-in reference from commit `5d93382`. The new editor receives the original Rust response directly. For the old admin build use `tests/admin_actions_browser.py` with `ADMIN_BASELINE=1`, `PORT=3176`, `VITE_ADMIN_URL=http://127.0.0.1:3115` and the old `ADMIN_DIST`.
 
-WebSocket and SSE use real local traffic. Socket.IO and MQTT tests check navigation and editor visibility. External brokers, identity providers and native desktop packaging require separate integration environments.
+WebSocket, SSE, Socket.IO and MQTT use local loopback traffic. The Socket.IO 4.8.1 server accepts client versions 2, 3 and 4. The MQTT fixture checks CONNECT, topic subscription, server push, a QoS 0 UTF-8 publish and reply, unsubscribe and disconnect over WebSocket. External brokers, identity providers and native desktop packaging require separate integration environments.

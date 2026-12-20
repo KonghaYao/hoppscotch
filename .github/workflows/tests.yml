@@ -119,11 +119,12 @@ jobs:
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
         with:
           version: 2026.12.1
-          install: false
+          # Resolve the Web component before evaluating NSH_RUNTIME.
+          install_args: --locked http:nsh http:nsh-web
+          env: false
       - name: Verify and package the locked NSH surfaces
         run: |
           MISE_ENABLE_TOOLS=node,python,http:nsh,http:nsh-web mise lock --check --platform linux-x64,linux-arm64,macos-x64,macos-arm64
-          mise install --locked
           mise run verify
       - name: Install browser and API prerequisites
         run: |
@@ -131,7 +132,8 @@ jobs:
           rustup override set 1.91.1
           python3 -m pip install playwright==1.62.0 websockets==16.0
           python3 -m playwright install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/nsh-socket" --ignore-scripts socket.io@4.8.1
           cp .env.example .env
           pnpm install --frozen-lockfile
       - name: Exercise web and admin against PostgreSQL
-        run: mise run test:e2e
+        run: NODE_PATH="$RUNNER_TEMP/nsh-socket/node_modules" mise run test:e2e
