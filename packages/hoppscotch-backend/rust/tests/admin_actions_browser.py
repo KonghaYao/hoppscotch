@@ -26,7 +26,7 @@ def dashboard(page):
     with page.expect_response(operation("Metrics")) as event:
         navigate(page, "Dashboard", "dashboard")
     metrics = result(event)["infra"]
-    assert metrics["usersCount"] == 2 and metrics["teamsCount"] == 1
+    assert metrics["usersCount"] == 2 and metrics["teamsCount"] == 1, metrics
     for label in ("Total Users", "Total Workspaces", "Total Requests", "Total Collections"):
         expect(page.get_by_text(label, exact=True)).to_be_visible()
     expect(page.get_by_text("2", exact=True)).to_be_visible()

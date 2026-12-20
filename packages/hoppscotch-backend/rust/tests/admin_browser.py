@@ -87,8 +87,17 @@ def workspaces(page, uid, address):
     page.get_by_text("Rename", exact=True).click()
     heading = page.get_by_role("heading", name=team + " renamed", exact=True)
     expect(heading).to_be_visible()
-    page.reload()
-    expect(heading).to_be_visible()
+    # The members tab preloads Metrics for its invite dialog. Finish that
+    # query before the next scenario inserts a user and opens the dashboard.
+    # Otherwise its in-flight response can be mistaken for dashboard data.
+    with page.expect_response(
+        lambda r: r.url == ROOT + "/graphql" and r.request.method == "POST"
+        and r.request.post_data_json.get("operationName") == "Metrics"
+    ) as preload:
+        page.reload()
+        expect(heading).to_be_visible()
+    response = preload.value
+    assert response.status == 200 and not response.json().get("errors")
     assert db(f"""SELECT name FROM "Team" WHERE id='{tid}'""") == team + " renamed"
     print("PASS rename workspace and verify persistence after reload")
     capture(page, "renamed")
