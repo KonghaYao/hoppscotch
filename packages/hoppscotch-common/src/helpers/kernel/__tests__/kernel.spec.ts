@@ -5,7 +5,7 @@ import { RESTResponse } from "../rest/response"
 import { RESTRequest } from "../rest/request"
 import { HoppRESTRequest } from "@hoppscotch/data"
 import { RunQueryOptions } from "~/helpers/graphql/connection"
-import { MediaType } from "@hoppscotch/kernel"
+import { body, MediaType } from "@hoppscotch/kernel"
 import { HoppGQLRequest } from "@hoppscotch/data"
 import { EffectiveHoppRESTRequest } from "~/helpers/utils/EffectiveURL"
 import { RelayResponse } from "@hoppscotch/kernel"
@@ -21,15 +21,17 @@ describe("GraphQL Response Transformation", () => {
     operationType: "query",
   }
 
-  it("successfully transforms a valid GraphQL response with data", async () => {
+  it.each([
+    "application/json",
+    "application/json; charset=utf-8",
+    "application/graphql-response+json",
+    "Application/GraphQL-Response+JSON; charset=UTF-8",
+  ])("successfully transforms GraphQL data served as %s", async (mediaType) => {
     const json = JSON.stringify({ data: { hello: "world" } })
     const mockResponse: RelayResponse = {
       status: 200,
       headers: {},
-      body: {
-        mediaType: "application/json",
-        body: new Uint8Array(Buffer.from(json)),
-      },
+      body: body.body(new TextEncoder().encode(json), mediaType),
       meta: {
         timing: {
           start: 100,
@@ -43,10 +45,10 @@ describe("GraphQL Response Transformation", () => {
       query: "query TestQuery { hello }",
     }
 
-    const result = await GQLResponse.toResponse(
-      mockResponse as RelayResponse,
-      options
+    expect(mockResponse.body.mediaType).toBe(
+      mediaType.split(";", 1)[0].toLowerCase()
     )
+    const result = await GQLResponse.toResponse(mockResponse, options)
 
     expect(result).toHaveProperty("type", "response")
     if (result.type === "response") {
@@ -54,6 +56,21 @@ describe("GraphQL Response Transformation", () => {
       expect(result.time).toBe(100)
       expect(JSON.parse(result.data)).toHaveProperty("data.hello", "world")
     }
+  })
+
+  it("rejects JSON-like media types without parsing the payload", async () => {
+    const result = await GQLResponse.toResponse(
+      {
+        status: 200,
+        headers: {},
+        body: body.body(
+          new TextEncoder().encode('{"data":{"hello":"world"}}'),
+          "application/jsonp"
+        ),
+      } as RelayResponse,
+      baseOptions
+    )
+    expect(result.type).toBe("error")
   })
 
   it("successfully transforms a GraphQL response with errors", async () => {

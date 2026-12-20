@@ -11,6 +11,7 @@
     >
       <GraphqlQuery
         v-model="request.query"
+        :active="selectedOptionTab === 'query'"
         @run-query="runQuery"
         @save-request="saveRequest"
         @cursor-position="updateCursorPos"
@@ -25,6 +26,7 @@
     >
       <GraphqlVariable
         v-model="request.variables"
+        :active="selectedOptionTab === 'variables'"
         @run-query="runQuery"
         @save-request="saveRequest"
       />

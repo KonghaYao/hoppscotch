@@ -180,6 +180,18 @@ RUN mkdir -p /tmp/tar-fix && \
 
 
 
+# NSH 0.9 needs glibc 2.39. Its Web assets are architecture-independent.
+FROM --platform=$BUILDPLATFORM node:24-trixie-slim AS nsh_builder
+WORKDIR /src
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates python3 && rm -rf /var/lib/apt/lists/*
+COPY mise.lock ./
+COPY scripts/install-nsh.py ./scripts/
+RUN python3 scripts/install-nsh.py /opt/nsh
+ENV PATH="/opt/nsh/bin:${PATH}" NSH_RUNTIME=/opt/nsh/runtime
+COPY scripts/nsh.mjs ./scripts/
+COPY packages/hoppscotch-nsh ./packages/hoppscotch-nsh
+RUN node scripts/nsh.mjs build
+
 FROM node_base AS base_builder
 # Required by @hoppscotch/js-sandbox to build `isolated-vm`
 RUN apk add --no-cache python3 make g++ git openssh-client zlib-dev brotli-dev c-ares-dev nghttp2-dev openssl-dev icu-dev ada-dev simdjson-dev simdutf-dev sqlite-dev zstd-dev
@@ -192,6 +204,8 @@ COPY pnpm-lock.yaml .
 RUN pnpm fetch
 
 COPY . .
+COPY --from=nsh_builder /src/packages/hoppscotch-nsh/.nsh/site ./packages/hoppscotch-nsh/.nsh/site
+ENV HOPP_NSH_PREBUILT=1
 RUN pnpm install -f --prefer-offline
 
 

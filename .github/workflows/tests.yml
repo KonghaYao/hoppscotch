@@ -1,10 +1,10 @@
-name: Node.js CI
+name: Hoppscotch CI
 
 on:
   push:
     branches: [main, next, patch]
   pull_request:
-    branches: [main, next, patch]
+    branches: [main, next, patch, feat/rust-backend]
 
 jobs:
   test:
@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup environment
-        run: mv .env.example .env
+        run: cp .env.example .env
 
       - name: Setup node
         uses: actions/setup-node@v4
@@ -30,10 +30,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v3
-        with:
-          version: 10
-          run_install: false
+        uses: pnpm/action-setup@v4
 
       - name: Install dependencies
         run: pnpm install
@@ -90,3 +87,51 @@ jobs:
           DATABASE_URL="${DATABASE_URL%/*}/comparison" bash tests/run.sh tests/compare_workflows.py
       - name: Run HTTP, WebSocket, SMTP and database upgrade scenarios
         run: bash tests/coverage.sh
+
+  nsh-frontend:
+    name: NSH and Chromium workflows against the Rust API
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: testpass
+          POSTGRES_DB: hoppscotch
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 3s --health-timeout 3s --health-retries 12
+    env:
+      DATABASE_URL: postgresql://postgres:testpass@127.0.0.1:5432/hoppscotch
+      CARGO_PROFILE_DEV_DEBUG: 0
+      MISE_ENABLE_TOOLS: http:nsh,http:nsh-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: pnpm/action-setup@v4
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+        with:
+          version: 2026.12.1
+          install: false
+      - name: Verify and package the locked NSH surfaces
+        run: |
+          MISE_ENABLE_TOOLS=node,python,http:nsh,http:nsh-web mise lock --check --platform linux-x64,linux-arm64,macos-x64,macos-arm64
+          mise install --locked
+          mise run verify
+      - name: Install browser and API prerequisites
+        run: |
+          rustup toolchain install 1.91.1 --profile minimal
+          rustup override set 1.91.1
+          python3 -m pip install playwright==1.62.0 websockets==16.0
+          python3 -m playwright install --with-deps chromium
+          cp .env.example .env
+          pnpm install --frozen-lockfile
+      - name: Exercise web and admin against PostgreSQL
+        run: mise run test:e2e

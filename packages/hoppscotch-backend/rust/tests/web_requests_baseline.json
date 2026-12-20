@@ -1,0 +1,35 @@
+{
+  "GET": {
+    "answer": "GETResponseExample",
+    "body": "",
+    "header": "browser-echo",
+    "query": {
+      "answer": [
+        "a + b / \u6d4b\u8bd5"
+      ]
+    },
+    "type": null
+  },
+  "POST": {
+    "answer": "POSTResponseExample",
+    "body": "{\"name\":\"Hoppscotch\",\"count\":42}",
+    "header": "browser-echo",
+    "query": {
+      "answer": [
+        "a + b / \u6d4b\u8bd5"
+      ]
+    },
+    "type": "application/json"
+  },
+  "graphql": {
+    "tester": {
+      "value": "https://proxy.hoppscotch.io"
+    }
+  },
+  "history": {
+    "GQL": "1",
+    "REST": "2"
+  },
+  "sse": "event-stream-received",
+  "websocket": "Observed:{\"web\":19}"
+}

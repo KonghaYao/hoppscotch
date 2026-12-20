@@ -55,7 +55,13 @@ export const parseJSONAs = <T>(str: string): E.Either<Error, T> =>
 export const parseBodyAsJSON = <T>(body: RelayResponseBody): O.Option<T> =>
   pipe(
     O.fromNullable(body.mediaType),
-    O.filter((type) => type.includes(MediaType.APPLICATION_JSON)),
+    O.filter((type) => {
+      const mime = type.split(";", 1)[0].trim().toLowerCase()
+      return (
+        mime === MediaType.APPLICATION_JSON ||
+        mime === MediaType.APPLICATION_GRAPHQL_RESPONSE_JSON
+      )
+    }),
     O.chain(() => parseBytesToJSON<T>(body.body))
   )
 

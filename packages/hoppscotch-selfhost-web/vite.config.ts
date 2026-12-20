@@ -15,7 +15,7 @@ import IconResolver from "unplugin-icons/resolver"
 import { FileSystemIconLoader } from "unplugin-icons/loaders"
 import * as path from "path"
 import Unfonts from "unplugin-fonts/vite"
-import legacy from "@vitejs/plugin-legacy"
+import { nshHost } from "../../scripts/nsh.mjs"
 import ImportMetaEnv from "@import-meta-env/unplugin"
 
 const ENV = loadEnv("development", path.resolve(__dirname, "../../"), ["VITE_"])
@@ -37,7 +37,7 @@ export default defineConfig({
   },
   publicDir: path.resolve(__dirname, "../hoppscotch-common/public"),
   build: {
-    sourcemap: true,
+    sourcemap: process.env.HOPP_SOURCEMAP === "true",
     emptyOutDir: true,
     rollupOptions: {
       maxParallelFileOps: 2,
@@ -99,6 +99,7 @@ export default defineConfig({
     dedupe: ["vue"],
   },
   plugins: [
+    nshHost(false),
     Inspect(), // go to url -> /__inspect
     HtmlConfig({
       metas: META_TAGS(ENV),
@@ -227,6 +228,7 @@ export default defineConfig({
       },
       registerType: "prompt",
       workbox: {
+        globPatterns: ["**/*.{js,css,html}", "nsh/**/*.{wasm,bin}"],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 15728640, // 15 MB
         navigateFallbackDenylist: [
@@ -262,10 +264,6 @@ export default defineConfig({
           },
         ],
       },
-    }),
-    legacy({
-      modernPolyfills: ["es.string.replace-all"],
-      renderLegacyChunks: false,
     }),
     process.env.HOPP_ALLOW_RUNTIME_ENV
       ? ImportMetaEnv.vite({

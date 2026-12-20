@@ -189,3 +189,6 @@ devenv.local.nix
 .aider*
 .windsurfrules
 .agents
+
+# Native Shell compiler output
+.nsh/

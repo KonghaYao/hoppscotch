@@ -6,32 +6,10 @@
       {{ t("request.variables") }}
     </label>
     <div class="flex">
-      <HoppButtonSecondary
-        v-if="subscriptionState === 'SUBSCRIBED'"
-        v-tippy="{
-          theme: 'tooltip',
-          delay: [500, 20],
-          allowHTML: true,
-        }"
-        :title="`${t('request.stop')}`"
-        :label="`${t('request.stop')}`"
-        :icon="IconStop"
-        class="!hover:text-accentDark rounded-none !text-accent"
-        @click="unsubscribe()"
-      />
-      <HoppButtonSecondary
-        v-if="selectedOperation && subscriptionState !== 'SUBSCRIBED'"
-        v-tippy="{
-          theme: 'tooltip',
-          delay: [500, 20],
-          allowHTML: true,
-        }"
-        :title="`${t('request.run')} <kbd>${getSpecialKey()}</kbd><kbd>G</kbd>`"
-        :label="`${selectedOperation.name?.value ?? t('request.run')}`"
-        :icon="IconPlay"
-        :disabled="!selectedOperation"
-        class="!hover:text-accentDark rounded-none !text-accent"
-        @click="runQuery(selectedOperation)"
+      <GraphqlOperationActions
+        v-if="active"
+        :operation="selectedOperation"
+        @run="runQuery"
       />
       <HoppButtonSecondary
         v-tippy="{ theme: 'tooltip' }"
@@ -73,8 +51,6 @@
 </template>
 
 <script setup lang="ts">
-import IconPlay from "~icons/lucide/play"
-import IconStop from "~icons/lucide/stop-circle"
 import IconHelpCircle from "~icons/lucide/help-circle"
 import IconTrash2 from "~icons/lucide/trash-2"
 import IconCopy from "~icons/lucide/copy"
@@ -90,11 +66,6 @@ import * as gql from "graphql"
 import { useI18n } from "@composables/i18n"
 import { refAutoReset, useVModel } from "@vueuse/core"
 import { useToast } from "~/composables/toast"
-import { getPlatformSpecialKey as getSpecialKey } from "~/helpers/platformutils"
-import {
-  socketDisconnect,
-  subscriptionState,
-} from "~/helpers/graphql/connection"
 import { useNestedSetting } from "~/composables/settings"
 import { toggleNestedSetting } from "~/newstore/settings"
 
@@ -103,6 +74,7 @@ const toast = useToast()
 
 const props = defineProps<{
   modelValue: string
+  active: boolean
 }>()
 
 const emit = defineEmits<{
@@ -169,8 +141,5 @@ const clearGQLVariables = () => {
 
 const runQuery = (definition: gql.OperationDefinitionNode | null = null) => {
   emit("run-query", definition)
-}
-const unsubscribe = () => {
-  socketDisconnect()
 }
 </script>

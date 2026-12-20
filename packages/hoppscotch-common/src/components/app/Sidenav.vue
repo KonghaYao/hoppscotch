@@ -1,128 +1,49 @@
 <template>
-  <aside class="flex h-full justify-between md:flex-col">
-    <nav class="flex flex-1 flex-nowrap bg-primary md:flex-none md:flex-col">
-      <HoppSmartLink
-        v-for="(navigation, index) in primaryNavigation"
-        :key="`navigation-${index}`"
-        v-tippy="{
-          theme: 'tooltip',
-          placement: mdAndLarger ? 'right' : 'bottom',
-          content: !EXPAND_NAVIGATION ? t(navigation.title) : null,
-        }"
-        :to="navigation.target"
-        :aria-label="!EXPAND_NAVIGATION ? t(navigation.title) : null"
-        class="nav-link"
-        tabindex="0"
-        :exact="navigation.exact"
-      >
-        <div v-if="navigation.svg">
-          <component :is="navigation.svg" class="svg-icons" />
-        </div>
-        <span v-if="EXPAND_NAVIGATION" class="nav-title">
-          {{ t(navigation.title) }}
-        </span>
-      </HoppSmartLink>
-    </nav>
-  </aside>
+  <NshSurface
+    region="navigation"
+    :class="mobile ? 'w-full' : 'h-full'"
+    :style="mobile
+      ? { height: expanded ? '4.2rem' : '2.9rem' }
+      : { width: expanded ? '5rem' : '3rem', minHeight: expanded ? '272px' : '192px' }"
+    :model="navigation"
+    @action="navigate"
+  />
 </template>
 
 <script setup lang="ts">
-import { breakpointsTailwind, useBreakpoints } from "@vueuse/core"
-import IconLink2 from "~icons/lucide/link-2"
-import IconGraphql from "~icons/hopp/graphql"
-import IconGlobe from "~icons/lucide/globe"
-import IconSettings from "~icons/lucide/settings"
+import { computed } from "vue"
+import { useRoute, useRouter } from "vue-router"
+import IconRest from "~icons/lucide/link-2?raw"
+import IconGraphql from "~icons/hopp/graphql?raw"
+import IconRealtime from "~icons/lucide/globe?raw"
+import IconSettings from "~icons/lucide/settings?raw"
 import { useSetting } from "@composables/settings"
 import { useI18n } from "@composables/i18n"
+import NshSurface from "../../../../hoppscotch-nsh/host/NshSurface.vue"
 
+const props = defineProps<{ mobile?: boolean }>()
 const t = useI18n()
+const router = useRouter()
+const route = useRoute()
+const expanded = useSetting("EXPAND_NAVIGATION")
 
-const breakpoints = useBreakpoints(breakpointsTailwind)
-const mdAndLarger = breakpoints.greater("md")
+const paths = ["/", "/graphql", "/realtime", "/settings"]
+const navigation = computed(() => ({
+  active: route.path,
+  expanded: expanded.value,
+  mobile: props.mobile,
+  paths,
+  hrefs: paths.map((path) => router.resolve(path).href),
+  icons: [IconRest, IconGraphql, IconRealtime, IconSettings],
+  labels: [
+    t("navigation.rest"),
+    t("navigation.graphql"),
+    t("navigation.realtime"),
+    t("navigation.settings"),
+  ],
+}))
 
-const EXPAND_NAVIGATION = useSetting("EXPAND_NAVIGATION")
-
-const primaryNavigation = [
-  {
-    target: "/",
-    svg: IconLink2,
-    title: "navigation.rest",
-    exact: true,
-  },
-  {
-    target: "/graphql",
-    svg: IconGraphql,
-    title: "navigation.graphql",
-    exact: false,
-  },
-  {
-    target: "/realtime",
-    svg: IconGlobe,
-    title: "navigation.realtime",
-    exact: false,
-  },
-  {
-    target: "/settings",
-    svg: IconSettings,
-    title: "navigation.settings",
-    exact: false,
-  },
-]
-</script>
-
-<style lang="scss" scoped>
-.nav-link {
-  @apply relative;
-  @apply p-4;
-  @apply flex flex-1 flex-col;
-  @apply items-center;
-  @apply justify-center;
-  @apply hover:bg-primaryDark hover:text-secondaryDark;
-  @apply focus-visible:text-secondaryDark;
-  @apply after:absolute;
-  @apply after:inset-x-0;
-  @apply after:md:inset-x-auto;
-  @apply after:md:inset-y-0;
-  @apply after:bottom-0;
-  @apply after:md:bottom-auto;
-  @apply after:md:left-0;
-  @apply after:z-10;
-  @apply after:h-0.5;
-  @apply after:md:h-full;
-  @apply after:w-full;
-  @apply after:md:w-0.5;
-  @apply after:content-[""];
-  @apply focus:after:bg-divider;
-
-  .svg-icons {
-    @apply opacity-75;
-  }
-
-  .nav-title {
-    @apply mt-2;
-    @apply text-tiny;
-  }
-
-  &.router-link-active {
-    @apply text-secondaryDark;
-    @apply bg-primaryLight;
-    @apply hover:text-secondaryDark;
-    @apply after:bg-accent;
-
-    .svg-icons {
-      @apply opacity-100;
-    }
-  }
-
-  &.exact-active-link {
-    @apply text-secondaryDark;
-    @apply bg-primaryLight;
-    @apply hover:text-secondaryDark;
-    @apply after:bg-accent;
-
-    .svg-icons {
-      @apply opacity-100;
-    }
-  }
+function navigate(path: string) {
+  if (paths.includes(path)) void router.push(path)
 }
-</style>
+</script>
