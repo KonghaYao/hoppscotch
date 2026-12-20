@@ -10,7 +10,7 @@
     "preinstall": "npx only-allow pnpm",
     "prepare": "husky",
     "dev": "pnpm -r do-dev",
-    "gen-gql": "cross-env GQL_SCHEMA_EMIT_LOCATION='../../../gql-gen/backend-schema.gql' pnpm -r generate-gql-sdl",
+    "gen-gql": "pnpm --filter hoppscotch-backend generate-gql-sdl",
     "generate": "pnpm -r do-build-prod",
     "start": "http-server packages/hoppscotch-selfhost-web/dist -p 3000",
     "lint": "pnpm -r do-lint",
@@ -86,19 +86,12 @@
       "ws": "8.21.0"
     },
     "onlyBuiltDependencies": [
-      "@apollo/protobufjs",
       "@import-meta-env/unplugin",
-      "@nestjs/core",
-      "@prisma/client",
-      "@prisma/engines",
       "@swc/core",
-      "argon2",
-      "bcrypt",
       "canvas",
       "core-js",
       "esbuild",
       "isolated-vm",
-      "prisma",
       "vue-demi"
     ]
   }

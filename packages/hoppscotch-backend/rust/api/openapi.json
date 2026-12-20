@@ -1,0 +1,1980 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/ping": {
+      "get": {
+        "operationId": "AppController_ping",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "App"
+        ]
+      }
+    },
+    "/v1/auth/providers": {
+      "get": {
+        "operationId": "AuthController_getAuthProviders_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/signin": {
+      "post": {
+        "operationId": "AuthController_signInMagicLink_v1",
+        "parameters": [
+          {
+            "name": "origin",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignInMagicDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/verify": {
+      "post": {
+        "operationId": "AuthController_verify_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyMagicDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/refresh": {
+      "get": {
+        "operationId": "AuthController_refresh_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/google": {
+      "get": {
+        "operationId": "AuthController_googleAuth_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/google/callback": {
+      "get": {
+        "operationId": "AuthController_googleAuthRedirect_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/github": {
+      "get": {
+        "operationId": "AuthController_githubAuth_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/github/callback": {
+      "get": {
+        "operationId": "AuthController_githubAuthRedirect_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/microsoft": {
+      "get": {
+        "operationId": "AuthController_microsoftAuth_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/microsoft/callback": {
+      "get": {
+        "operationId": "AuthController_microsoftAuthRedirect_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/logout": {
+      "get": {
+        "operationId": "AuthController_logout_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/verify/admin": {
+      "get": {
+        "operationId": "AuthController_verifyAdmin_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/desktop": {
+      "get": {
+        "operationId": "AuthController_desktopAuthCallback_v1",
+        "parameters": [
+          {
+            "name": "redirect_uri",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/verify-token": {
+      "get": {
+        "operationId": "AuthController_verifyToken_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/site/setup": {
+      "get": {
+        "operationId": "SiteController_fetchSetupInfo_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Site"
+        ]
+      },
+      "put": {
+        "operationId": "SiteController_setSetupAsComplete_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Site"
+        ]
+      }
+    },
+    "/v1/onboarding/status": {
+      "get": {
+        "operationId": "OnboardingController_getOnboardingStatus_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Get onboarding status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOnboardingStatusResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Onboarding"
+        ]
+      }
+    },
+    "/v1/onboarding/config": {
+      "post": {
+        "operationId": "OnboardingController_updateOnboardingConfig_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOnboardingConfigRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Onboarding configuration updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveOnboardingConfigResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Onboarding"
+        ]
+      },
+      "get": {
+        "operationId": "OnboardingController_getOnboardingConfig_v1",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get onboarding configuration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOnboardingConfigResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Onboarding"
+        ]
+      }
+    },
+    "/v1/team-collection/search/{teamID}": {
+      "get": {
+        "operationId": "TeamCollectionController_searchByTitle_v1",
+        "parameters": [
+          {
+            "name": "searchQuery",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamID",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "take",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "skip",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "TeamCollection"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The Health Check is successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "info": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {},
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Health Check is not successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "info": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up"
+                        },
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/v1/access-tokens/create": {
+      "post": {
+        "operationId": "AccessTokenController_createPAT_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAccessTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AccessToken"
+        ]
+      }
+    },
+    "/v1/access-tokens/revoke": {
+      "delete": {
+        "operationId": "AccessTokenController_deletePAT_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AccessToken"
+        ]
+      }
+    },
+    "/v1/access-tokens/list": {
+      "get": {
+        "operationId": "AccessTokenController_listAllUserPAT_v1",
+        "parameters": [
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AccessToken"
+        ]
+      }
+    },
+    "/v1/access-tokens/collection/{id}": {
+      "get": {
+        "operationId": "AccessTokenController_fetchCollection_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AccessToken"
+        ]
+      }
+    },
+    "/v1/access-tokens/environment/{id}": {
+      "get": {
+        "operationId": "AccessTokenController_fetchEnvironment_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AccessToken"
+        ]
+      }
+    },
+    "/v1/infra/user-invitations": {
+      "post": {
+        "operationId": "InfraTokensController_createUserInvitation_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserInvitationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create a user invitation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateUserInvitationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "infra-token": []
+          }
+        ],
+        "tags": [
+          "User Management API"
+        ]
+      },
+      "get": {
+        "operationId": "InfraTokensController_getPendingUserInvitation_v1",
+        "parameters": [
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get pending user invitations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetUserInvitationResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "infra-token": []
+          }
+        ],
+        "tags": [
+          "User Management API"
+        ]
+      },
+      "delete": {
+        "operationId": "InfraTokensController_deleteUserInvitation_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteUserInvitationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Delete a pending user invitation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUserInvitationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "infra-token": []
+          }
+        ],
+        "tags": [
+          "User Management API"
+        ]
+      }
+    },
+    "/v1/infra/users": {
+      "get": {
+        "operationId": "InfraTokensController_getUsers_v1",
+        "parameters": [
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "searchString",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get users list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetUserResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "infra-token": []
+          }
+        ],
+        "tags": [
+          "User Management API"
+        ]
+      }
+    },
+    "/v1/infra/users/{uid}": {
+      "get": {
+        "operationId": "InfraTokensController_getUser_v1",
+        "parameters": [
+          {
+            "name": "uid",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get user details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUserResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "infra-token": []
+          }
+        ],
+        "tags": [
+          "User Management API"
+        ]
+      },
+      "patch": {
+        "operationId": "InfraTokensController_updateUser_v1",
+        "parameters": [
+          {
+            "name": "uid",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update user display name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUserResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "infra-token": []
+          }
+        ],
+        "tags": [
+          "User Management API"
+        ]
+      },
+      "delete": {
+        "operationId": "InfraTokensController_deleteUser_v1",
+        "parameters": [
+          {
+            "name": "uid",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Delete a user from the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUserResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "infra-token": []
+          }
+        ],
+        "tags": [
+          "User Management API"
+        ]
+      }
+    },
+    "/v1/infra/users/{uid}/admin-status": {
+      "patch": {
+        "operationId": "InfraTokensController_updateUserAdminStatus_v1",
+        "parameters": [
+          {
+            "name": "uid",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserAdminStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update user admin status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateUserAdminStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "infra-token": []
+          }
+        ],
+        "tags": [
+          "User Management API"
+        ]
+      }
+    },
+    "/v1/infra/users/{uid}/workspaces": {
+      "get": {
+        "operationId": "InfraTokensController_getUserWorkspaces_v1",
+        "parameters": [
+          {
+            "name": "uid",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get user workspaces",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetUserWorkspacesResponse"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "infra-token": []
+          }
+        ],
+        "tags": [
+          "User Management API"
+        ]
+      }
+    },
+    "/mock/{path}": {
+      "get": {
+        "operationId": "MockServerController_handleMockRequest_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "MockServer"
+        ]
+      },
+      "post": {
+        "operationId": "MockServerController_handleMockRequest_post",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "MockServer"
+        ]
+      },
+      "put": {
+        "operationId": "MockServerController_handleMockRequest_put",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "MockServer"
+        ]
+      },
+      "delete": {
+        "operationId": "MockServerController_handleMockRequest_delete",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "MockServer"
+        ]
+      },
+      "patch": {
+        "operationId": "MockServerController_handleMockRequest_patch",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "MockServer"
+        ]
+      },
+      "options": {
+        "operationId": "MockServerController_handleMockRequest_options",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "MockServer"
+        ]
+      },
+      "head": {
+        "operationId": "MockServerController_handleMockRequest_head",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "MockServer"
+        ]
+      },
+      "search": {
+        "operationId": "MockServerController_handleMockRequest_search",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "MockServer"
+        ]
+      }
+    },
+    "/v1/published-docs/{slug}": {
+      "get": {
+        "description": "Returns the latest version of published collection documentation by slug for unauthenticated users.",
+        "operationId": "PublishedDocsController_getPublishedDocsBySlugLatest_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved published documentation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishedDocs"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Published documentation not found"
+          }
+        },
+        "summary": "Get latest published documentation by slug",
+        "tags": [
+          "Published Docs"
+        ]
+      }
+    },
+    "/v1/published-docs/{slug}/{version}": {
+      "get": {
+        "description": "Returns published collection documentation by slug and version for unauthenticated users.",
+        "operationId": "PublishedDocsController_getPublishedDocsBySlug_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved published documentation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishedDocs"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Published documentation not found"
+          }
+        },
+        "summary": "Get published documentation by slug and version",
+        "tags": [
+          "Published Docs"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Hoppscotch API Documentation",
+    "description": "APIs for external integration",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "infra-token": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "scheme": "bearer",
+        "bearerFormat": "Bearer"
+      }
+    },
+    "schemas": {
+      "SignInMagicDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "VerifyMagicDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "GetOnboardingStatusResponse": {
+        "type": "object",
+        "properties": {
+          "onboardingCompleted": {
+            "type": "boolean"
+          },
+          "canReRunOnboarding": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "onboardingCompleted",
+          "canReRunOnboarding"
+        ]
+      },
+      "SaveOnboardingConfigRequest": {
+        "type": "object",
+        "properties": {
+          "VITE_ALLOWED_AUTH_PROVIDERS": {
+            "type": "string"
+          },
+          "GOOGLE_CLIENT_ID": {
+            "type": "string"
+          },
+          "GOOGLE_CLIENT_SECRET": {
+            "type": "string"
+          },
+          "GOOGLE_CALLBACK_URL": {
+            "type": "string"
+          },
+          "GOOGLE_SCOPE": {
+            "type": "string"
+          },
+          "GITHUB_CLIENT_ID": {
+            "type": "string"
+          },
+          "GITHUB_CLIENT_SECRET": {
+            "type": "string"
+          },
+          "GITHUB_CALLBACK_URL": {
+            "type": "string"
+          },
+          "GITHUB_SCOPE": {
+            "type": "string"
+          },
+          "MICROSOFT_CLIENT_ID": {
+            "type": "string"
+          },
+          "MICROSOFT_CLIENT_SECRET": {
+            "type": "string"
+          },
+          "MICROSOFT_CALLBACK_URL": {
+            "type": "string"
+          },
+          "MICROSOFT_SCOPE": {
+            "type": "string"
+          },
+          "MICROSOFT_TENANT": {
+            "type": "string"
+          },
+          "MAILER_SMTP_ENABLE": {
+            "type": "string"
+          },
+          "MAILER_USE_CUSTOM_CONFIGS": {
+            "type": "string"
+          },
+          "MAILER_ADDRESS_FROM": {
+            "type": "string"
+          },
+          "MAILER_SMTP_URL": {
+            "type": "string"
+          },
+          "MAILER_SMTP_HOST": {
+            "type": "string"
+          },
+          "MAILER_SMTP_PORT": {
+            "type": "string"
+          },
+          "MAILER_SMTP_SECURE": {
+            "type": "string"
+          },
+          "MAILER_SMTP_USER": {
+            "type": "string"
+          },
+          "MAILER_SMTP_PASSWORD": {
+            "type": "string"
+          },
+          "MAILER_TLS_REJECT_UNAUTHORIZED": {
+            "type": "string"
+          },
+          "MAILER_SMTP_IGNORE_TLS": {
+            "type": "string"
+          },
+          "MAILER_SMTP_AUTH_TYPE": {
+            "type": "string"
+          },
+          "MAILER_SMTP_OAUTH2_USER": {
+            "type": "string"
+          },
+          "MAILER_SMTP_OAUTH2_CLIENT_ID": {
+            "type": "string"
+          },
+          "MAILER_SMTP_OAUTH2_CLIENT_SECRET": {
+            "type": "string"
+          },
+          "MAILER_SMTP_OAUTH2_REFRESH_TOKEN": {
+            "type": "string"
+          },
+          "MAILER_SMTP_OAUTH2_ACCESS_URL": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "VITE_ALLOWED_AUTH_PROVIDERS"
+        ]
+      },
+      "SaveOnboardingConfigResponse": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "GetOnboardingConfigResponse": {
+        "type": "object",
+        "properties": {
+          "VITE_ALLOWED_AUTH_PROVIDERS": {
+            "type": "string"
+          },
+          "GOOGLE_CLIENT_ID": {
+            "type": "string",
+            "default": null
+          },
+          "GOOGLE_CLIENT_SECRET": {
+            "type": "string"
+          },
+          "GOOGLE_CALLBACK_URL": {
+            "type": "string"
+          },
+          "GOOGLE_SCOPE": {
+            "type": "string"
+          },
+          "GITHUB_CLIENT_ID": {
+            "type": "string"
+          },
+          "GITHUB_CLIENT_SECRET": {
+            "type": "string"
+          },
+          "GITHUB_CALLBACK_URL": {
+            "type": "string"
+          },
+          "GITHUB_SCOPE": {
+            "type": "string"
+          },
+          "MICROSOFT_CLIENT_ID": {
+            "type": "string"
+          },
+          "MICROSOFT_CLIENT_SECRET": {
+            "type": "string"
+          },
+          "MICROSOFT_CALLBACK_URL": {
+            "type": "string"
+          },
+          "MICROSOFT_SCOPE": {
+            "type": "string"
+          },
+          "MICROSOFT_TENANT": {
+            "type": "string"
+          },
+          "MAILER_SMTP_ENABLE": {
+            "type": "string"
+          },
+          "MAILER_USE_CUSTOM_CONFIGS": {
+            "type": "string"
+          },
+          "MAILER_ADDRESS_FROM": {
+            "type": "string"
+          },
+          "MAILER_SMTP_URL": {
+            "type": "string"
+          },
+          "MAILER_SMTP_HOST": {
+            "type": "string"
+          },
+          "MAILER_SMTP_PORT": {
+            "type": "string"
+          },
+          "MAILER_SMTP_SECURE": {
+            "type": "string"
+          },
+          "MAILER_SMTP_USER": {
+            "type": "string"
+          },
+          "MAILER_SMTP_PASSWORD": {
+            "type": "string"
+          },
+          "MAILER_TLS_REJECT_UNAUTHORIZED": {
+            "type": "string"
+          },
+          "MAILER_SMTP_IGNORE_TLS": {
+            "type": "string"
+          },
+          "MAILER_SMTP_AUTH_TYPE": {
+            "type": "string"
+          },
+          "MAILER_SMTP_OAUTH2_USER": {
+            "type": "string"
+          },
+          "MAILER_SMTP_OAUTH2_CLIENT_ID": {
+            "type": "string"
+          },
+          "MAILER_SMTP_OAUTH2_CLIENT_SECRET": {
+            "type": "string"
+          },
+          "MAILER_SMTP_OAUTH2_REFRESH_TOKEN": {
+            "type": "string"
+          },
+          "MAILER_SMTP_OAUTH2_ACCESS_URL": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "VITE_ALLOWED_AUTH_PROVIDERS",
+          "GOOGLE_CLIENT_ID",
+          "GOOGLE_CLIENT_SECRET",
+          "GOOGLE_CALLBACK_URL",
+          "GOOGLE_SCOPE",
+          "GITHUB_CLIENT_ID",
+          "GITHUB_CLIENT_SECRET",
+          "GITHUB_CALLBACK_URL",
+          "GITHUB_SCOPE",
+          "MICROSOFT_CLIENT_ID",
+          "MICROSOFT_CLIENT_SECRET",
+          "MICROSOFT_CALLBACK_URL",
+          "MICROSOFT_SCOPE",
+          "MICROSOFT_TENANT",
+          "MAILER_SMTP_ENABLE",
+          "MAILER_USE_CUSTOM_CONFIGS",
+          "MAILER_ADDRESS_FROM",
+          "MAILER_SMTP_URL",
+          "MAILER_SMTP_HOST",
+          "MAILER_SMTP_PORT",
+          "MAILER_SMTP_SECURE",
+          "MAILER_SMTP_USER",
+          "MAILER_SMTP_PASSWORD",
+          "MAILER_TLS_REJECT_UNAUTHORIZED",
+          "MAILER_SMTP_IGNORE_TLS",
+          "MAILER_SMTP_AUTH_TYPE",
+          "MAILER_SMTP_OAUTH2_USER",
+          "MAILER_SMTP_OAUTH2_CLIENT_ID",
+          "MAILER_SMTP_OAUTH2_CLIENT_SECRET",
+          "MAILER_SMTP_OAUTH2_REFRESH_TOKEN",
+          "MAILER_SMTP_OAUTH2_ACCESS_URL"
+        ]
+      },
+      "CreateAccessTokenDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateUserInvitationRequest": {
+        "type": "object",
+        "properties": {
+          "inviteeEmail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inviteeEmail"
+        ]
+      },
+      "CreateUserInvitationResponse": {
+        "type": "object",
+        "properties": {
+          "invitationLink": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "invitationLink"
+        ]
+      },
+      "ExceptionResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "statusCode": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "message",
+          "statusCode"
+        ]
+      },
+      "GetUserInvitationResponse": {
+        "type": "object",
+        "properties": {
+          "inviteeEmail": {
+            "type": "string"
+          },
+          "invitedOn": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "inviteeEmail",
+          "invitedOn"
+        ]
+      },
+      "DeleteUserInvitationRequest": {
+        "type": "object",
+        "properties": {
+          "inviteeEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "inviteeEmails"
+        ]
+      },
+      "DeleteUserInvitationResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "GetUserResponse": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "photoURL": {
+            "type": "string"
+          },
+          "isAdmin": {
+            "type": "boolean"
+          },
+          "lastLoggedOn": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "lastActiveOn": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid",
+          "displayName",
+          "email",
+          "photoURL",
+          "isAdmin",
+          "lastLoggedOn",
+          "lastActiveOn"
+        ]
+      },
+      "UpdateUserRequest": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          }
+        }
+      },
+      "DeleteUserResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "UpdateUserAdminStatusRequest": {
+        "type": "object",
+        "properties": {
+          "isAdmin": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "isAdmin"
+        ]
+      },
+      "UpdateUserAdminStatusResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "GetUserWorkspacesResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "VIEWER",
+              "EDITOR"
+            ]
+          },
+          "owner_count": {
+            "type": "number"
+          },
+          "editor_count": {
+            "type": "number"
+          },
+          "viewer_count": {
+            "type": "number"
+          },
+          "member_count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role",
+          "owner_count",
+          "editor_count",
+          "viewer_count",
+          "member_count"
+        ]
+      },
+      "PublishedDocsVersion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID of the published document version",
+            "example": "doc_12345"
+          },
+          "slug": {
+            "type": "string",
+            "description": "Slug of the published document",
+            "example": "abc-123-uuid"
+          },
+          "version": {
+            "type": "string",
+            "description": "Version string",
+            "example": "1.0.0"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the API documentation",
+            "example": "API Documentation v1.0"
+          },
+          "autoSync": {
+            "type": "boolean",
+            "description": "Indicates if the documentation is set to auto-sync",
+            "example": true
+          },
+          "url": {
+            "type": "string",
+            "description": "URL where the published API documentation can be accessed",
+            "example": "https://docs.example.com/api/v1.0"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "version",
+          "title",
+          "autoSync",
+          "url"
+        ]
+      },
+      "PublishedDocs": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID of the published API documentation",
+            "example": "doc_12345"
+          },
+          "slug": {
+            "type": "string",
+            "description": "Slug of the published API documentation (unique with version)",
+            "example": "my-api-docs"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the published API documentation",
+            "example": "My API Documentation"
+          },
+          "url": {
+            "type": "string",
+            "description": "URL where the published API documentation can be accessed",
+            "example": "https://docs.example.com/api"
+          },
+          "version": {
+            "type": "string",
+            "description": "Version of the published API documentation",
+            "example": "1.0.0"
+          },
+          "autoSync": {
+            "type": "boolean",
+            "description": "Indicates if the documentation is set to auto-sync",
+            "example": true
+          },
+          "documentTree": {
+            "type": "string",
+            "description": "Document tree structure associated with the documentation",
+            "example": "{\"id\": \"string\", \"name\": \"string\", \"folders\": [], \"requests\": [], \"data\": \"string\"}"
+          },
+          "workspaceType": {
+            "type": "string",
+            "description": "Type of workspace associated with the published documentation",
+            "example": "team"
+          },
+          "workspaceID": {
+            "type": "string",
+            "description": "Workspace ID (of team/user ID) associated with the published documentation",
+            "example": "workspace_12345"
+          },
+          "metadata": {
+            "type": "string",
+            "description": "Metadata of the documentation",
+            "example": "{\"author\": \"John Doe\", \"tags\": [\"api\", \"rest\"]}"
+          },
+          "environmentName": {
+            "type": "string",
+            "description": "Name of the environment associated with the documentation",
+            "example": "Production",
+            "nullable": true
+          },
+          "environmentVariables": {
+            "type": "string",
+            "description": "Stringified JSON of the environment variables associated with the documentation",
+            "example": "[{\"key\":\"base_url\",\"secret\":false,\"currentValue\":\"\",\"initialValue\":\"http://hoppscotch.com\"}]",
+            "nullable": true
+          },
+          "createdOn": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Timestamp when the documentation was created",
+            "example": "2024-01-01T00:00:00.000Z"
+          },
+          "updatedOn": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Timestamp when the documentation was last updated",
+            "example": "2024-01-15T12:30:00.000Z"
+          },
+          "versions": {
+            "description": "All available versions of this published documentation",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublishedDocsVersion"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "url",
+          "version",
+          "autoSync",
+          "documentTree",
+          "workspaceType",
+          "workspaceID",
+          "metadata",
+          "environmentName",
+          "environmentVariables",
+          "createdOn",
+          "updatedOn",
+          "versions"
+        ]
+      }
+    }
+  }
+}

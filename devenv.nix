@@ -11,8 +11,6 @@ let
   ];
 
   linuxPackages = with pkgs; [
-    nodePackages.prisma
-    prisma-engines
     libsoup_3
     webkitgtk_4_1
     librsvg
@@ -27,9 +25,9 @@ in {
     colima
     docker
     jq
-    # NOTE: In case there's `Cannot find module: ... bcrypt ...` error, try `npm rebuild bcrypt`
-    # See: https://github.com/kelektiv/node.bcrypt.js/issues/800
-    # See: https://github.com/kelektiv/node.bcrypt.js/issues/1055
+    openssl
+    pkg-config
+    postgresql
     nodejs_22
     nodePackages.typescript-language-server
     nodePackages."@volar/vue-language-server"
@@ -44,13 +42,6 @@ in {
     DOCKER_BUILDKIT = "1";
     COMPOSE_DOCKER_CLI_BUILD = "1";
   } // lib.optionalAttrs pkgs.stdenv.isLinux {
-    # NOTE: Setting these `PRISMA_*` environment variable fixes
-    # "Error: Failed to fetch sha256 checksum at https://binaries.prisma.sh/all_commits/<hash>/linux-nixos/libquery_engine.so.node.gz.sha256 - 404 Not Found"
-    # See: https://github.com/prisma/prisma/discussions/3120
-    PRISMA_QUERY_ENGINE_LIBRARY = "${pkgs.prisma-engines}/lib/libquery_engine.node";
-    PRISMA_QUERY_ENGINE_BINARY = "${pkgs.prisma-engines}/bin/query-engine";
-    PRISMA_SCHEMA_ENGINE_BINARY = "${pkgs.prisma-engines}/bin/schema-engine";
-
     LD_LIBRARY_PATH = lib.makeLibraryPath [
       pkgs.libappindicator
       pkgs.libayatana-appindicator

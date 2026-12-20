@@ -1,0 +1,782 @@
+[
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/Me.graphql",
+    "query_sha256": "3b7048318d27c5608e41fdbc89da640972fb384ba2b0d3523924cde214c06133",
+    "denied": false,
+    "outcome_sha256": "49962d79522cf0642c5e101a18dc2be4857ac0e3fe5a7a7e38f7c8554a5e8250"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateTeam.graphql",
+    "query_sha256": "96e3a20ee0a7445746137741b2e01d8ec448d7b2a0ab74cb429f73afa3660128",
+    "denied": false,
+    "outcome_sha256": "6ebbe2bf6ffc8e5264ad5f31c0e00736a674d8a6669b4d47bc65cb43b16cb482"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetMyTeams.graphql",
+    "query_sha256": "781b4be7757aac420942089a8f4317def40bea7f45e643f0aa35547c52ed2f57",
+    "denied": false,
+    "outcome_sha256": "4090fc1d84e9c5ec04ecfa3b2c2b5af971e75542fa02bd85e147c5cebcf2342c"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetMyTeams.graphql",
+    "query_sha256": "781b4be7757aac420942089a8f4317def40bea7f45e643f0aa35547c52ed2f57",
+    "denied": false,
+    "outcome_sha256": "7c548989df34b7c85f94c325d6df8162a9feddb6548ad3ec511b53cabd2cafe2"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetTeam.graphql",
+    "query_sha256": "249633ad78448d651c86782bbf580c76313249cf66351a4d4fea582a60c73914",
+    "denied": true,
+    "outcome_sha256": "c3ffcc4eb0af13cdc56ac4c6667e2adc0b5f049c00c45577f0cb4407f3898f81"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/LeaveTeam.graphql",
+    "query_sha256": "4d3de17364c5432e492f4a7775452a2fab725cb50c1fc453d3ef224721c8315e",
+    "denied": true,
+    "outcome_sha256": "fb704f997ea9e7ea8a32688b8ca7d00f4b2a2c37084cb38ae62fa46321e34eb5"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateNewRootCollection.graphql",
+    "query_sha256": "f89312054cca4210357e4df3944cb6fe83b021d5e2f3bc9df91bb9d56f4421df",
+    "denied": false,
+    "outcome_sha256": "98cb0a5d26ab78407b9dc2b2c8b41f34a1f6b497e1b6d9829859e9ce26945579"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateChildCollection.graphql",
+    "query_sha256": "9de386269bef938b9c1354ddabe1cf394a759c29de88fda3204bcf62e6ef8ffd",
+    "denied": false,
+    "outcome_sha256": "4974786b05ac580fd3636dde2379ab0a6d719e075da9bfa9ea3eba4a829431f0"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/RootCollectionsOfTeam.graphql",
+    "query_sha256": "ff43a3c4be14a7cf5a3886b4b9dd3daf5de40da317187e653b84c266570698be",
+    "denied": false,
+    "outcome_sha256": "f2918bfec5bad6e2f95810ee1b7e33eb58725c2fb83925cb1bf0fcdf8f360793"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetCollectionChildren.graphql",
+    "query_sha256": "476d772ad2e2c85f029387bfa8fe0412d14ba61cfcf38c100448d62e7abe7e6a",
+    "denied": false,
+    "outcome_sha256": "4bd24ec83e3ebf1a1ea5344b76035d9627bafc16e55c9bfbbf501ea63ea0e43f"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetSingleCollection.graphql",
+    "query_sha256": "b462ec69c5fc6c13ea82b4f80b2cf0badfd933b3fc4a8bf8f95535dac69d33ea",
+    "denied": false,
+    "outcome_sha256": "2fa683955eb19c74f85a40ad693e9ee68bb9d426e97a3dbf748563d17e46605b"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateRequestInCollection.graphql",
+    "query_sha256": "feae4108a255ac71addbaeb3777e6b9bdae98ee27ed679637726d1760e5c9412",
+    "denied": false,
+    "outcome_sha256": "4927d9b67980034e7cfe04ae6bf149b87cd834a16ba5e38a80dbd9c42c1c413b"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetSingleRequest.graphql",
+    "query_sha256": "d41dc1360500e0c6adb2b2a90910c2bb45897bef054f12a3f869364df1161bae",
+    "denied": true,
+    "outcome_sha256": "e6726424c2b99e4aa5a45143eccea20cbc00fc9f42978933b8c090f7478015df"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetCollectionRequests.graphql",
+    "query_sha256": "8846c40c9dc226444ab4fb1d660060109516eef8b78f2d0611a620ffe15f82f8",
+    "denied": true,
+    "outcome_sha256": "e6726424c2b99e4aa5a45143eccea20cbc00fc9f42978933b8c090f7478015df"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/DeleteCollection.graphql",
+    "query_sha256": "01cc9adc7a460d76a5117b0b72349bc7bcba823414baf59530c840c09d012489",
+    "denied": true,
+    "outcome_sha256": "e6726424c2b99e4aa5a45143eccea20cbc00fc9f42978933b8c090f7478015df"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetUserInfo.graphql",
+    "query_sha256": "a24bf9229c7e53fa9f92994000d48f5b557dc34b97e4f27b23e4395f67add810",
+    "denied": false,
+    "outcome_sha256": "bac9208d64eeb59bf864b3de63185d8fc6f67a65b77358b417e94176a99ed7ea"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/mutations/AddUserToTeamByAdmin.graphql",
+    "query_sha256": "bae64429b72c9659763eff01f16faf7ffa6106e42f3a47217aac6b8366b39f2d",
+    "denied": false,
+    "outcome_sha256": "aa313ec59d55d301fbb2573622bd8b22b3ee5f2457210a2b63a0ccaa37434155"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetCollectionRequests.graphql",
+    "query_sha256": "8846c40c9dc226444ab4fb1d660060109516eef8b78f2d0611a620ffe15f82f8",
+    "denied": false,
+    "outcome_sha256": "7606e8854c735ec22dd806ce5782415469c64f99f50b1fa4a44299e1ba4798b8"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/DeleteRequest.graphql",
+    "query_sha256": "5a0839f185d79ede0fff7594ed081edb13c7e0cf3ad559364c0d0d070630b567",
+    "denied": true,
+    "outcome_sha256": "ac68861d64b677a070a4ef24f731ba3aafb26a2f2ab39d2ca5c3d0e289704929"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateTeamEnvironment.graphql",
+    "query_sha256": "c1f6842ec29178edb767393c84b80c4e4d07826e5d5c03ce08aa236ccbfcba02",
+    "denied": true,
+    "outcome_sha256": "199b34ece1613f39bcf878a83712c7eb984399e6e96449332706065f9a97d552"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/UpdateTeamMemberRole.graphql",
+    "query_sha256": "6d617119cf43b3bf5ec62a9ca55ee18657afdd9515c4e53ce3d0f20a644521b1",
+    "denied": false,
+    "outcome_sha256": "6c82e0ab778990916773d10938ea1fe1bc335493a4e2b5696d3367b7409dacb1"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/RenameTeam.graphql",
+    "query_sha256": "74599fdcf39ec467f2138fb37ac11687b6a4128b6b04073b0f3dfa88704f468d",
+    "denied": true,
+    "outcome_sha256": "199b34ece1613f39bcf878a83712c7eb984399e6e96449332706065f9a97d552"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/UpdateRequest.graphql",
+    "query_sha256": "2e5cd2cb86693980c24de447bf6551d243c2b6408e18aa4230d251737bf0ffc1",
+    "denied": false,
+    "outcome_sha256": "2a04d21932fa4b8582a07056a5117d83b4f64eac0f02eff6fc239e8220018eed"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetSingleRequest.graphql",
+    "query_sha256": "d41dc1360500e0c6adb2b2a90910c2bb45897bef054f12a3f869364df1161bae",
+    "denied": false,
+    "outcome_sha256": "c22348288c397b02f90ad82ecf744832a04316ace5795ec2a052d9f3d50d9872"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/ExportAsJSON.graphql",
+    "query_sha256": "bb7ea370245b8f97add4807b85966f310e89fe18ebce4d6fef40e7dfa0712313",
+    "denied": false,
+    "outcome_sha256": "d4c37decf340c3c1b8c1d1aed93b73087bfb0f0de0e9c3092203e9e6ef9ab263"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateTeamEnvironment.graphql",
+    "query_sha256": "c1f6842ec29178edb767393c84b80c4e4d07826e5d5c03ce08aa236ccbfcba02",
+    "denied": false,
+    "outcome_sha256": "5ae92ff0e6f948c9dbd8fcd71949f52b8e4bffbaecc1a66f7b80c3bb393341b9"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/UpdateTeamEnvironment.graphql",
+    "query_sha256": "20d324b9e861bf5bf2a60d4cb01e3c0d04f2d6e8b0b3179f85cd09a425d7f2db",
+    "denied": false,
+    "outcome_sha256": "2000f9539be4804a83ae2308e4e34e1c46fd3422a82aee5b26899117beed8d68"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetTeamEnvironments.graphql",
+    "query_sha256": "126fd3318545323f7a851c7cc61ec2c00f607ffc25be05202bbbad1fd231a9c5",
+    "denied": false,
+    "outcome_sha256": "0191e25e630824983c9398acf20b22814c79a96c206ed19d961d2d9791cf4e1f"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/RemoveTeamMember.graphql",
+    "query_sha256": "d3b815ccee79a385230827b663049861168122d1fa24688bdcbeac0fd8d6737a",
+    "denied": false,
+    "outcome_sha256": "6bc4127821e1b70ba16d45d40c0959163b3e71e51b3d2112a1cccf4f584c3ca1"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetTeamEnvironments.graphql",
+    "query_sha256": "126fd3318545323f7a851c7cc61ec2c00f607ffc25be05202bbbad1fd231a9c5",
+    "denied": true,
+    "outcome_sha256": "c3ffcc4eb0af13cdc56ac4c6667e2adc0b5f049c00c45577f0cb4407f3898f81"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/DeleteTeamEnvironment.graphql",
+    "query_sha256": "bee464dcf094d36d97062fc2230bd3c810854225096c60a449c8e2a00302cb5d",
+    "denied": true,
+    "outcome_sha256": "61daeb8fbdd8cb770b99652950f237cbbaa7ed28da66dbfa7c4871e3dcd960ba"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/DeleteTeamEnvironment.graphql",
+    "query_sha256": "bee464dcf094d36d97062fc2230bd3c810854225096c60a449c8e2a00302cb5d",
+    "denied": false,
+    "outcome_sha256": "02bc4081786d1c4c592eb5437c3ff59e605e25334895f240e31d16393585b9e1"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/DeleteCollection.graphql",
+    "query_sha256": "01cc9adc7a460d76a5117b0b72349bc7bcba823414baf59530c840c09d012489",
+    "denied": false,
+    "outcome_sha256": "3e483ac21f05ff7a8a67d0a1c54c2c3a22fcff514e7c2144804828a10e5d7d02"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetSingleRequest.graphql",
+    "query_sha256": "d41dc1360500e0c6adb2b2a90910c2bb45897bef054f12a3f869364df1161bae",
+    "denied": true,
+    "outcome_sha256": "96ccc7b9cc186dd20536ac2ad72e5a903c090f9eb21453aa7626c2eecdffaac1"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/DeleteTeam.graphql",
+    "query_sha256": "0b38fd6bc403e19f01518b2328357f9edf743d4c3ca1fa45c0134700f3f9db2f",
+    "denied": false,
+    "outcome_sha256": "fc9ef5c6a1105545c7ab8179761a98c2696a98b0c0fce45c89b033bbfe491d29"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetMyTeams.graphql",
+    "query_sha256": "781b4be7757aac420942089a8f4317def40bea7f45e643f0aa35547c52ed2f57",
+    "denied": false,
+    "outcome_sha256": "7c548989df34b7c85f94c325d6df8162a9feddb6548ad3ec511b53cabd2cafe2"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateRESTRootUserCollection.graphql",
+    "query_sha256": "d4fbbd739b8ea9c04c6227d0f6ad69c62bb71bc159264bf31ec90c5b39d15bb8",
+    "denied": false,
+    "outcome_sha256": "161fb9391fc50fd07c9479909eabb17e2dac0cb873916cf25b4949fe1fd49610"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateRESTUserRequest.graphql",
+    "query_sha256": "b97fc89edd9c553f9e6dfc46bbbe496d137ce7e6ea73f11daa4d0797473529cb",
+    "denied": false,
+    "outcome_sha256": "21a478862e5add69ff1957df5dde270c18fcd7832a729dc999d760c47b9b0385"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/DeleteUserRequest.graphql",
+    "query_sha256": "05317be0bd8851c1a462bbf882094a414482174fe8639b5727389344f50902a1",
+    "denied": true,
+    "outcome_sha256": "0efb0da7975d1bf8735890a17b9265e77725e734c6a5f4e8c06f54cebf1fd87e"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetUserRootCollections.graphql",
+    "query_sha256": "7b6b6a545069c1f5266ea67a70fd764351565f41f47304f394570aba476384a4",
+    "denied": false,
+    "outcome_sha256": "6237a1db3001885f33ae5be2fb6a91b0e0880565da533a0259a012dba8adba9a"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/ExportUserCollectionsToJSON.graphql",
+    "query_sha256": "e838962e8ba7170f91d947079a1ed0659325da614519ca31110187cd82baf818",
+    "denied": false,
+    "outcome_sha256": "e88c80ed1ec733fc2bb529d63471e7d861649ab30b878e2194531df165ab524e"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateUserEnvironment.graphql",
+    "query_sha256": "c19defb987b60ff3460d4738d6a3e0934c46626b45e07507017a9dbc30a0c8ba",
+    "denied": false,
+    "outcome_sha256": "bfeed3af5255302e1af375831677f28139be83167705a2fb8a20c480ede56fe4"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/UpdateUserEnvironment.graphql",
+    "query_sha256": "524432f6a4284c0b559cb6736899ac3ee7bf7bc837fa4f3c50667e9b42610e9a",
+    "denied": true,
+    "outcome_sha256": "61c257ad656e8fd5af3d275af8a2f8d034c694eeaf3d0f8fc7075026b8831b5e"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetUserEnvironments.graphql",
+    "query_sha256": "4dab650260174b82c5a4179310a764cf53bba3b8cb8b3bb2601f66fd67fbbc6c",
+    "denied": false,
+    "outcome_sha256": "f60c12b9c864d7ff3b504d6288f4daa64776f61a095d3834976e8fdaabe9aa00"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/DeleteUserEnvironments.graphql",
+    "query_sha256": "62ea161be95a641ff7ab830ded86b8c39e8d6840b445335d483dee5a769c84ab",
+    "denied": false,
+    "outcome_sha256": "4c7cc0f679807bfd9e4b6767c40c23b57d65c65f7b71bf73f94646e14dbd38a8"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateUserSettings.graphql",
+    "query_sha256": "013999374c7e3de56dde593ec2329ae21e19709fc4b45faa4aeff85bf94c0220",
+    "denied": false,
+    "outcome_sha256": "09656b1c5a91022c47cc86650e2fa089fa278b95ae07ef116a7587cc77658736"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/UpdateUserSettings.graphql",
+    "query_sha256": "920c3064779a9e3ef6d713c91276d7e4b679fe290aba83f300c3ca4dcd63cf75",
+    "denied": false,
+    "outcome_sha256": "85361e4c5b144cccc3ce81b410c340573d236a46351562fde1af020ae89334fb"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetUserSettings.graphql",
+    "query_sha256": "7160b00e16b4c70cca78294eb5dc23dce5f3b1936ec74468dfcb590143db8fbc",
+    "denied": false,
+    "outcome_sha256": "750b3260e372c9bba287b9a7b3a47a1748bea75110e09abf1e605553e75acfba"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateUserHistory.graphql",
+    "query_sha256": "23f1f7d17e31ff2404ff952f27145c53e7949416c71824c6911b55cf9d7cb347",
+    "denied": false,
+    "outcome_sha256": "8e937397f48bfcbab2eed685e5429eb5b3d2bcdb580966a216fa6cbb3e028c4b"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/ToggleHistoryStarStatus.graphql",
+    "query_sha256": "fc2069ec6bfdf08ab3c74a8c01d4d91fd525ec15e3418d2c59d622ffe6bf28ae",
+    "denied": true,
+    "outcome_sha256": "64d2b28b4c799c5bcc31bf54a2b1562dae651b15e5ac6021e6250da55500a6d5"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/RemoveRequestFromHistory.graphql",
+    "query_sha256": "5e95b0cd58fc2cef73fb72cceac9f84ea2a96e78b31a955e95a87cd2686a568c",
+    "denied": true,
+    "outcome_sha256": "64d2b28b4c799c5bcc31bf54a2b1562dae651b15e5ac6021e6250da55500a6d5"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/ToggleHistoryStarStatus.graphql",
+    "query_sha256": "fc2069ec6bfdf08ab3c74a8c01d4d91fd525ec15e3418d2c59d622ffe6bf28ae",
+    "denied": false,
+    "outcome_sha256": "a3323c0f8c28ce952b827d9eaa797a2b9017ae983af8d0675c9ea34f75a6ec11"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetRestUserHistory.graphql",
+    "query_sha256": "1315e762bf871d032dbd0bf141c55c2d497b26839b0815ce64164c4e93964979",
+    "denied": false,
+    "outcome_sha256": "c312e56f557e59bb846eaebca5cb7301122b7627dac9f13ccf1211471db2d556"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/RemoveRequestFromHistory.graphql",
+    "query_sha256": "5e95b0cd58fc2cef73fb72cceac9f84ea2a96e78b31a955e95a87cd2686a568c",
+    "denied": false,
+    "outcome_sha256": "fa1869c33043e4d481ad110e0ed64070eeb69127d8d33540c26f23d0bef96c5c"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetRestUserHistory.graphql",
+    "query_sha256": "1315e762bf871d032dbd0bf141c55c2d497b26839b0815ce64164c4e93964979",
+    "denied": false,
+    "outcome_sha256": "c369cfcf77411484a8a7709cb8ba07f0706c668545526c04e632b89e6658fda1"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/CreateShortcode.graphql",
+    "query_sha256": "9fc67910bc3a58e5666773e93e07c2a28ec3c8044e21238a3733c37ab8f7ef2c",
+    "denied": false,
+    "outcome_sha256": "e50af738c85d2bd7f00aca93bc96560708eef6ae8d890390e830a5ca288e9aee"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/DeleteShortcode.graphql",
+    "query_sha256": "3815da0199c9529cfa2138a9c1daa83b4587e8d04580473f6350f030998fef4f",
+    "denied": true,
+    "outcome_sha256": "e6e18a2ed20a9f0d15899e96c55adb358f440691717d88eb0a8df757e4c90aae"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetMyShortcodes.graphql",
+    "query_sha256": "dd8d41b201ff82f1a90146d23fdfe4b86244548656298b6d190f6defa7c62ad5",
+    "denied": false,
+    "outcome_sha256": "630442f495c0372fc9227a3efe32c8ef6b33740a20de1132032fe4aaf5348ec3"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/ResolveShortcode.graphql",
+    "query_sha256": "5f2a825fddec8e163957e08c8d36ca4aa300aa4c6d367b8ca66461b4bd4e2755",
+    "denied": false,
+    "outcome_sha256": "2ce3c26e444dfba7e6d9f3b1033bc597f1a01c709460c9678684dfc4d9f96928"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/mutations/DeleteShortcode.graphql",
+    "query_sha256": "3815da0199c9529cfa2138a9c1daa83b4587e8d04580473f6350f030998fef4f",
+    "denied": false,
+    "outcome_sha256": "80ed4f6ff9e8bdfa9b477f9781d74ba6e1d0dcd78ff168b877e7272506d01fe1"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/ResolveShortcode.graphql",
+    "query_sha256": "5f2a825fddec8e163957e08c8d36ca4aa300aa4c6d367b8ca66461b4bd4e2755",
+    "denied": true,
+    "outcome_sha256": "e6e18a2ed20a9f0d15899e96c55adb358f440691717d88eb0a8df757e4c90aae"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/UpdateUserDisplayName.graphql",
+    "query_sha256": "f15ad75fc1b7401ed1f4dc707d334920e5c0048ce99987237f3ca283fbf96c8d",
+    "denied": false,
+    "outcome_sha256": "51188f83dfaddb4f5810d4daaae0b82e6d168932419a5fce9228f8caf593e9bc"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetUserInfo.graphql",
+    "query_sha256": "a24bf9229c7e53fa9f92994000d48f5b557dc34b97e4f27b23e4395f67add810",
+    "denied": false,
+    "outcome_sha256": "495f47ce6eec2f92e8e928fea798e758f6cfaddcb792c415470544e326eaeb3e"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetProxyAppUrl.graphql",
+    "query_sha256": "5d8a34b957fc61bbde8c7bfe0855db48041388bf09053b5f6a33fd0126f760aa",
+    "denied": false,
+    "outcome_sha256": "544c68766c58c900a1c096c41ed7d0ca3d8207b062a0832934970e2d8015b857"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/IsUserHistoryEnabled.graphql",
+    "query_sha256": "ad7c6307adac2a3baf4900c1fa4586054b2d72fc4f080520663eceb074c9da1c",
+    "denied": false,
+    "outcome_sha256": "3d6698745ecb77ac077493c2c03f6ec69f85a71debe96b29f17122bc7bb6165a"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetSMTPStatus.graphql",
+    "query_sha256": "2dc472bc22ea44d60a3ff3baf36f7cf05ef08d25ed18860eeac5e6951a4bc5ca",
+    "denied": false,
+    "outcome_sha256": "eafad554420c22616bfd68aed5a4ad49f8c19c94954fb1909412646c649ba077"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/IsSMTPEnabled.graphql",
+    "query_sha256": "584457ba3de1be6d505c022701408e9ecf0ba8c73f61f20281b855195e551bad",
+    "denied": false,
+    "outcome_sha256": "eafad554420c22616bfd68aed5a4ad49f8c19c94954fb1909412646c649ba077"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateUserGlobalEnvironment.graphql",
+    "query_sha256": "8797b97348b1b7644757f8f282fcd01ebce892efc4dfd1c0614e95c509d8b534",
+    "denied": false,
+    "outcome_sha256": "4d87e6cc6f67e97f7d84ece82d23ad052ba4e677b04efbfe3da33f15b864b1c0"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetGlobalEnvironments.graphql",
+    "query_sha256": "96a6c632fe938aed9847524ff65f2aba9b96215697044cab9ab2c8bd531befcf",
+    "denied": false,
+    "outcome_sha256": "dc87cc075b823081a4ec61b62dba03dd5a64ecab95d244d02b77bcb81976bddd"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/ClearGlobalEnvironments.graphql",
+    "query_sha256": "41b77d22b5e6d38c0666e65f99feda504dbe131cfd2c5eff0712734219262849",
+    "denied": false,
+    "outcome_sha256": "654727b31910ce1c7fe5ea6fb372891bab77a67a7ddab2b2d3b285f6642de572"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetGlobalEnvironments.graphql",
+    "query_sha256": "96a6c632fe938aed9847524ff65f2aba9b96215697044cab9ab2c8bd531befcf",
+    "denied": false,
+    "outcome_sha256": "4f434c0f26665d72ddd71671b310f15968eeab8b2d476ff0f55f904a1ac72395"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateGQLRootUserCollection.graphql",
+    "query_sha256": "650f28aa4b105a6fa7465e371e998ef281b066f4a69b75dcaf4909acb9a32ce8",
+    "denied": false,
+    "outcome_sha256": "fdee5347a331b03f9ed7f157d61525c890d90df05b6761e79174b0633d71174f"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateGQLChildUserCollection.graphql",
+    "query_sha256": "143fcaa583099487128e6819de8dbb930b7af1c39027467c85c4546442f7517d",
+    "denied": false,
+    "outcome_sha256": "4131abdeab09a349c07d570ac9e72074ff876eebce599d61059ed96e2ff74327"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetRootGQLUserCollections.graphql",
+    "query_sha256": "9edde61e94cdb62688e1753349d597242967cb28f8fc61c245ef892cf511a8d0",
+    "denied": false,
+    "outcome_sha256": "2d40570ef5278ca7d190868aa3903ffbd27990f0fe262a13d1ecbd62b9ee1a5f"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetUserRootCollections.graphql",
+    "query_sha256": "5b869c5d803dd8918b872337fcccc254eb90185aa42224facc4d94af7dbcd96b",
+    "denied": false,
+    "outcome_sha256": "6237a1db3001885f33ae5be2fb6a91b0e0880565da533a0259a012dba8adba9a"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateGQLUserRequest.graphql",
+    "query_sha256": "9272b89061075dc43c03a5d5df7964154e7b5e495e0d0ca3d27eb0c1cb91c76b",
+    "denied": false,
+    "outcome_sha256": "5557826dbf9a3b0e7153c35e70638b9e06d36b150f9bdb4e4537c914ab3c213d"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/UpdateGQLUserRequest.graphql",
+    "query_sha256": "a8a9c53db56ffbc799f9d880f1abdca6be0338591e66af00340cd72affa849a0",
+    "denied": false,
+    "outcome_sha256": "f2ed73b009ddc182625b12861e034712b5e8cf2d0539294108333dd693599e33"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/ExportUserCollectionsToJSON.graphql",
+    "query_sha256": "e838962e8ba7170f91d947079a1ed0659325da614519ca31110187cd82baf818",
+    "denied": false,
+    "outcome_sha256": "e0f0dba7d8f3546ae6ef742760f40b7ecbeed6f03cf1fecd574d0c196d3f5f6e"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/DeleteUserCollection.graphql",
+    "query_sha256": "9a65962274516c3ecf2d67d9586077ad0cf1fb14835e54fe4e7c08dba4f723d0",
+    "denied": false,
+    "outcome_sha256": "7644d11992c29c9f77d856256ddc947716a0fc9325da2f61677df86be6baa7b2"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetRootGQLUserCollections.graphql",
+    "query_sha256": "9edde61e94cdb62688e1753349d597242967cb28f8fc61c245ef892cf511a8d0",
+    "denied": false,
+    "outcome_sha256": "5d02e336c233b1300e74d2b7fffb045bb0d8962bd859c2f984b478ebe5d42f42"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/Metrics.graphql",
+    "query_sha256": "f65fd7c2b098db9db04c3e167ff962d2c69885c9f39002ecdfac9babd4f6f6c8",
+    "denied": true,
+    "outcome_sha256": "a2a68fb9df8a3614253cb30b4694a92b4cb95308b5eefe109d9036d7e472605c"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/InfraTokens.graphql",
+    "query_sha256": "cc91e55bc514f6a710638625fe1f6cc94d2ee72ef851a211486bdf70d2102053",
+    "denied": true,
+    "outcome_sha256": "a2a68fb9df8a3614253cb30b4694a92b4cb95308b5eefe109d9036d7e472605c"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/Metrics.graphql",
+    "query_sha256": "f65fd7c2b098db9db04c3e167ff962d2c69885c9f39002ecdfac9babd4f6f6c8",
+    "denied": false,
+    "outcome_sha256": "c2b009d4ce2dfa139b5d9a0c43201b5e91c0a344f323a0833f2d2285cd8a39d0"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/mutations/UpdateUserDisplayNameByAdmin.graphql",
+    "query_sha256": "d6b89d3baec0256b64d8c5ced34460b510fabe1cb869fbd237843df6b34b3b86",
+    "denied": false,
+    "outcome_sha256": "1a079b4944f13ca2a296bdb18488ff5b40163b4eb8409c74a0027cd06819d383"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/UserInfo.graphql",
+    "query_sha256": "da5cf7da9d987681d10570a35a077f1b92d677c7b8f00fe728d1e1a9e9086a65",
+    "denied": false,
+    "outcome_sha256": "0df1f4b016e07df8c2496e5207d51be468a7b1fbb70c6faf157e2dec0e202026"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/UsersListV2.graphql",
+    "query_sha256": "293d796b7338bae5ef2d63e67e647d15d798fa57ab5a9a83bf7b8aee59fa8b54",
+    "denied": false,
+    "outcome_sha256": "f3573b76e71e637afb451b3d5e43e31bd034ce4c160eb0ddaa7addf0b1a9708e"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/mutations/CreateTeam.graphql",
+    "query_sha256": "312467d2526e4f55f29a48eb7d8d415512e1e5895833ac90ada800599291b004",
+    "denied": false,
+    "outcome_sha256": "0485f9513c1e9e2f17c05973bae378f673ce80ebd2c30e1e29a271f99441a2db"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/Metrics.graphql",
+    "query_sha256": "f65fd7c2b098db9db04c3e167ff962d2c69885c9f39002ecdfac9babd4f6f6c8",
+    "denied": false,
+    "outcome_sha256": "6f1f33143a5af6897dabd3cbd9528f7966cdea8018caf7f4f5ca87431276bcdc"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/mutations/RenameTeam.graphql",
+    "query_sha256": "e9c71319302eca29c2ee2174e5dfb7eded45d97260d7aa3b69f0fb34a0cc3749",
+    "denied": false,
+    "outcome_sha256": "e06f13d5127f39b4ecb69b6cab2b79788538f1baff6427c800f4d8ab438ab5b7"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/TeamListV2.graphql",
+    "query_sha256": "cf84d169160aca7cc07524a0584bd5f8f024042e673af098e005386de753f9b6",
+    "denied": false,
+    "outcome_sha256": "58606ead1709b9c957ec8d96fab64460e764b4b9fc5222acb14d535cd1720b23"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/TeamInfo.graphql",
+    "query_sha256": "e76239caf6499fb465833f1aaa5b9e958bcd67991a3d3ea344208c50815ee783",
+    "denied": false,
+    "outcome_sha256": "749fc513c020bb52fa981b62b0c1e1712287caa2807e2cd91643b92fe3b220c3"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/TeamsOfUserByAdmin.graphql",
+    "query_sha256": "3ae220006c60acaa9f829e581262342775fd621454afb08c348d5364b4157f17",
+    "denied": false,
+    "outcome_sha256": "f77d27ed445e41b568fe176385b2fb44cb33b8173c32e4471d97d6237748e88a"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/mutations/RemoveTeam.graphql",
+    "query_sha256": "81c644450de0d8cbd74c4bd2b1a5ee35658142e9f020d15bec95ed0cec2a8015",
+    "denied": false,
+    "outcome_sha256": "6db5ac1848aade2c7f497d82bf75970cfc6ef232a745129a64416b53ccb6b63e"
+  },
+  {
+    "document": "hoppscotch-common/src/helpers/backend/gql/queries/GetMyTeams.graphql",
+    "query_sha256": "781b4be7757aac420942089a8f4317def40bea7f45e643f0aa35547c52ed2f57",
+    "denied": false,
+    "outcome_sha256": "7c548989df34b7c85f94c325d6df8162a9feddb6548ad3ec511b53cabd2cafe2"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/mutations/CreateInfraToken.graphql",
+    "query_sha256": "81991ac727ee83693f9dd33ad1fb489ffcf46c8820c8b8d6565822c2676e6b5f",
+    "denied": true,
+    "outcome_sha256": "a483f67009f9c3e4f078fa529de7ef6750116bffef162daf92ccc17a44dee111"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/mutations/CreateInfraToken.graphql",
+    "query_sha256": "81991ac727ee83693f9dd33ad1fb489ffcf46c8820c8b8d6565822c2676e6b5f",
+    "denied": false,
+    "outcome_sha256": "286c188d6d4e480e0c08e923f4a40e928f3a055aed340636aaf2e99fb65872e7"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/queries/InfraTokens.graphql",
+    "query_sha256": "cc91e55bc514f6a710638625fe1f6cc94d2ee72ef851a211486bdf70d2102053",
+    "denied": false,
+    "outcome_sha256": "cdeaa7294ccef19586c0597abbd6d29f4fb4e7268b6b61243c1d58da0e9b8afd"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/mutations/RevokeInfraToken.graphql",
+    "query_sha256": "5f9a47c4c36783fc0c69f0c5113a5156ce27219b0fd081f51ed7d7646f3e89fb",
+    "denied": true,
+    "outcome_sha256": "a2a68fb9df8a3614253cb30b4694a92b4cb95308b5eefe109d9036d7e472605c"
+  },
+  {
+    "document": "hoppscotch-sh-admin/src/helpers/backend/gql/mutations/RevokeInfraToken.graphql",
+    "query_sha256": "5f9a47c4c36783fc0c69f0c5113a5156ce27219b0fd081f51ed7d7646f3e89fb",
+    "denied": false,
+    "outcome_sha256": "eb48632cde76f5af5a72a85981b4476f51a44b1ea0ec0b073ead279b7a70bdd9"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateUserEnvironment.graphql",
+    "query_sha256": "c19defb987b60ff3460d4738d6a3e0934c46626b45e07507017a9dbc30a0c8ba",
+    "denied": false,
+    "outcome_sha256": "8469e5261ecf11121c80d64826754461e9126d843cd75c4b767171f08d437cee"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/CreateUserEnvironment.graphql",
+    "query_sha256": "c19defb987b60ff3460d4738d6a3e0934c46626b45e07507017a9dbc30a0c8ba",
+    "denied": false,
+    "outcome_sha256": "7c5327419230114e51b4d5cae5110cd0628df6006c4ffdea04c42c6732e8d7ba"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/UpdateUserEnvironment.graphql",
+    "query_sha256": "524432f6a4284c0b559cb6736899ac3ee7bf7bc837fa4f3c50667e9b42610e9a",
+    "denied": false,
+    "outcome_sha256": "953419d75329126cbc06d94af1410ad09e88b03d426bc45137b3df658002fcea"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetUserEnvironments.graphql",
+    "query_sha256": "4dab650260174b82c5a4179310a764cf53bba3b8cb8b3bb2601f66fd67fbbc6c",
+    "denied": false,
+    "outcome_sha256": "5b7bf4a4389139b99e580c64009eb0eb98d0092455c1fc422ed43e9f7e5c8e19"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/DeleteUserEnvironments.graphql",
+    "query_sha256": "62ea161be95a641ff7ab830ded86b8c39e8d6840b445335d483dee5a769c84ab",
+    "denied": false,
+    "outcome_sha256": "4c7cc0f679807bfd9e4b6767c40c23b57d65c65f7b71bf73f94646e14dbd38a8"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/DeleteUserEnvironments.graphql",
+    "query_sha256": "62ea161be95a641ff7ab830ded86b8c39e8d6840b445335d483dee5a769c84ab",
+    "denied": false,
+    "outcome_sha256": "4c7cc0f679807bfd9e4b6767c40c23b57d65c65f7b71bf73f94646e14dbd38a8"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetUserEnvironments.graphql",
+    "query_sha256": "4dab650260174b82c5a4179310a764cf53bba3b8cb8b3bb2601f66fd67fbbc6c",
+    "denied": false,
+    "outcome_sha256": "2093b9fc35397b57cd282cbdb4fe88f66654f05101fd5ae236b0e739a10c0072"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateUserSettings.graphql",
+    "query_sha256": "8c5e78ba7f92a4cd77e5c013bde6882c21ca48821a6cc2625a9d34367d22ead6",
+    "denied": false,
+    "outcome_sha256": "ad4d3053c5eb5cff79ff3a30c0f1d19e78d30a756e84cecab0e6045300580e78"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/UpdateUserSettings.graphql",
+    "query_sha256": "920c3064779a9e3ef6d713c91276d7e4b679fe290aba83f300c3ca4dcd63cf75",
+    "denied": false,
+    "outcome_sha256": "bc33c82c2b1347adcd634a904062fb2946259c1451160aa79dbe1d8ff70c0df9"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetUserSettings.graphql",
+    "query_sha256": "7160b00e16b4c70cca78294eb5dc23dce5f3b1936ec74468dfcb590143db8fbc",
+    "denied": false,
+    "outcome_sha256": "e64245e5af4aa53b24f4a0a472ffc25344d0653555c28e48c7335210e28bc7d4"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateUserHistory.graphql",
+    "query_sha256": "23f1f7d17e31ff2404ff952f27145c53e7949416c71824c6911b55cf9d7cb347",
+    "denied": false,
+    "outcome_sha256": "160aa7f4dd04c4b14e03172a83f063647e7c1b91ccb5351388242b18ceb711fc"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateUserHistory.graphql",
+    "query_sha256": "23f1f7d17e31ff2404ff952f27145c53e7949416c71824c6911b55cf9d7cb347",
+    "denied": false,
+    "outcome_sha256": "36b6eefeb1a44c2e90b67591550289e5b51efe1bc117f7d095a9ffeec93cb77f"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetRestUserHistory.graphql",
+    "query_sha256": "1315e762bf871d032dbd0bf141c55c2d497b26839b0815ce64164c4e93964979",
+    "denied": false,
+    "outcome_sha256": "d672c2275d0ddc924bf8cbe7a6065c6fffd5f6a992016c491f77d3e8c2d6c511"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/ToggleHistoryStarStatus.graphql",
+    "query_sha256": "fc2069ec6bfdf08ab3c74a8c01d4d91fd525ec15e3418d2c59d622ffe6bf28ae",
+    "denied": false,
+    "outcome_sha256": "a61bf33814a3fa7363029f39bec373dc85aeeac40b87cdb8ab909f4807c06da9"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/RemoveRequestFromHistory.graphql",
+    "query_sha256": "5e95b0cd58fc2cef73fb72cceac9f84ea2a96e78b31a955e95a87cd2686a568c",
+    "denied": false,
+    "outcome_sha256": "916b56e2192f40525b6cc68919def6db7cf1299f5632b928daaa32b752f57338"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetRestUserHistory.graphql",
+    "query_sha256": "1315e762bf871d032dbd0bf141c55c2d497b26839b0815ce64164c4e93964979",
+    "denied": false,
+    "outcome_sha256": "b977b56d1654db7f82a85900359ff88937123772db0a88d527ba67b3e8f804a7"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/DeleteAllUserHistory.graphql",
+    "query_sha256": "219323498f56358c066543ae653b805e81462355dada63298cb20cdd598baa1e",
+    "denied": false,
+    "outcome_sha256": "899ffb776072da5af6c77dba06876e48899124f06228b913dded1a94b0befa8a"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateRESTRootUserCollection.graphql",
+    "query_sha256": "2537479b50a3f45fd868f55958f4f0b7f8809e25a2812d368e76d03fa5acc714",
+    "denied": false,
+    "outcome_sha256": "e8394af339a8e12337a531b4868fd4fcf332bc9a40450c77379af27749aa535e"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateRESTChildUserCollection.graphql",
+    "query_sha256": "521aa6a1ebfba5ebb2854a7c5d6b29894839cdc041e51cae415f66282bf2eaf1",
+    "denied": false,
+    "outcome_sha256": "5e87910a2acd72e97dcb7d8b0edf3537a23001f2ad72e112f0b12b735a28e1eb"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/RenameUserCollection.graphql",
+    "query_sha256": "40224bfe2401009dc70829d7e9e7ad952d06effb7ee2bacf8a04f3e0f7eb70ce",
+    "denied": false,
+    "outcome_sha256": "c45ab8753f959dce68791fb1205e6af499fb13d8ababa49f69cc16f225de0a65"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/UpdateUserCollection.graphql",
+    "query_sha256": "1a4653ba75c0440d69a8a66084842410fd562142fc8a0ae9f0783c01474dafa1",
+    "denied": false,
+    "outcome_sha256": "6111ffa290fc0bbdc352124822199efac858b3888247024e2af30c82f7d9c115"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/CreateRESTUserRequest.graphql",
+    "query_sha256": "3214e4f0a851070a483515a5963c678b27ba43a278c076ee7c52a7b5893860a7",
+    "denied": false,
+    "outcome_sha256": "8788c7bd830be108171d077b3c8c936220fa17cf5dd3a8f747d9dbedb8aa8131"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/MoveUserRequest.graphql",
+    "query_sha256": "8e78085355485d96789da6cc6d6f4dc7d91f3b7ac07d799e69a11989c23ab6f1",
+    "denied": false,
+    "outcome_sha256": "c865241fd30841d3d38eb6d03b44dffdf705efb1dca23f1c5685894605c039b0"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/UpdateRESTUserRequest.graphql",
+    "query_sha256": "8100a6c34f6a676949523175a3acc058f31db0301a63f9d626f83f487dba27ee",
+    "denied": false,
+    "outcome_sha256": "d24e72e4122ad37811eaf73c49ec53844bf509eaf6b2295362781ffdc66c33bd"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/DeleteUserRequest.graphql",
+    "query_sha256": "05317be0bd8851c1a462bbf882094a414482174fe8639b5727389344f50902a1",
+    "denied": false,
+    "outcome_sha256": "b9ac374964c3588e93e57f2971645f6b9e2c387cb2f63595a1878ee68ad21b17"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/MoveUserCollection.graphql",
+    "query_sha256": "74a2b142a7e97538a861e4129c298f9fb04bf8427888bbfe77b49f0eca28d093",
+    "denied": false,
+    "outcome_sha256": "3c2f11c6b8b5bd5f7d48e15d6af661ff0fdeff9fc7f540fa0a7b54d29efc55e5"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/UpdateUserCollectionOrder.graphql",
+    "query_sha256": "57f8099d27df1f0d9f5ff71ced3cb96a15c8ee947bef13333e6759a081be2b10",
+    "denied": false,
+    "outcome_sha256": "501284b8213e8eac511147ac79d77bc5c55d7c90cae6c675618922295657da4d"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetUserRootCollections.graphql",
+    "query_sha256": "5b869c5d803dd8918b872337fcccc254eb90185aa42224facc4d94af7dbcd96b",
+    "denied": false,
+    "outcome_sha256": "d3c2997d6480dbedf62a1db2bf542eb2d013013ab3594dd8a8cf315a926b3677"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/ImportUserCollectionsFromJSON.graphql",
+    "query_sha256": "d5fbdba82139a403347064df46d37fd2aface8b64931df3a70ce7b386f648f1e",
+    "denied": false,
+    "outcome_sha256": "02f6494c8540a15715513a6c005130af24ef409492869c29daae50901c31081b"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/mutations/SortUserCollections.graphql",
+    "query_sha256": "d584156bcae167a35e26490ac94377dde36266f3455eafe38a3e5b626ccf26e6",
+    "denied": false,
+    "outcome_sha256": "e7f607544e68f918c908d72675dc0782c4f215bd2ab5be3fe7a770560f231c6c"
+  },
+  {
+    "document": "hoppscotch-selfhost-web/src/api/queries/GetUserRootCollections.graphql",
+    "query_sha256": "5b869c5d803dd8918b872337fcccc254eb90185aa42224facc4d94af7dbcd96b",
+    "denied": false,
+    "outcome_sha256": "019fd2027c47772174dfc9d9457cd169aa1f9bd82f12e1d0531ede6fb0f2ac62"
+  }
+]

@@ -1,38 +1,15 @@
-FROM node:22 AS builder
+FROM rust:1.91-bookworm AS dev
+WORKDIR /src
+COPY packages/hoppscotch-backend/prisma/migrations ./prisma/migrations
+COPY packages/hoppscotch-backend/rust ./rust
+CMD ["cargo", "run", "--locked", "--manifest-path", "rust/Cargo.toml"]
 
-WORKDIR /usr/src/app
+FROM dev AS builder
+RUN cargo build --locked --release --manifest-path rust/Cargo.toml
 
-# # Install pnpm
-RUN npm i -g pnpm
-
-COPY .env .
-COPY pnpm-lock.yaml .
-RUN pnpm fetch
-
-ENV APP_PORT=${PORT}
-ENV DB_URL=${DATABASE_URL}
-
-# # PNPM package install
-COPY ./packages/hoppscotch-backend .
-RUN pnpm i --filter hoppscotch-backend
-
-# Prisma bits
-RUN pnpm exec prisma generate
-
-FROM builder AS dev
-
-ENV PRODUCTION="false"
-
-CMD ["pnpm", "run", "start:dev"]
-
+FROM debian:bookworm-slim AS prod
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libssl3 && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /src/rust/target/release/hoppscotch-backend /usr/local/bin/
+ENV PRODUCTION=true
+CMD ["hoppscotch-backend", "serve"]
 EXPOSE 3170
-
-
-FROM builder AS prod
-
-ENV PRODUCTION="true"
-
-CMD ["pnpm", "run", "start:prod"]
-
-EXPOSE 3170
-

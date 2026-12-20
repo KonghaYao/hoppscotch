@@ -196,22 +196,23 @@ RUN pnpm install -f --prefer-offline
 
 
 
-FROM base_builder AS backend_builder
+# Build the backend independently of the frontend's pnpm workspace.
+FROM rust:1.91-alpine AS backend_builder
+RUN apk add --no-cache musl-dev openssl-dev pkgconf
+ENV RUSTFLAGS="-C target-feature=-crt-static"
+WORKDIR /src
+COPY packages/hoppscotch-backend/prisma/migrations ./prisma/migrations
+COPY packages/hoppscotch-backend/rust ./rust
+RUN cargo build --locked --release --manifest-path rust/Cargo.toml && \
+    mkdir -p /dist/backend && cp rust/target/release/hoppscotch-backend /dist/backend/
 
-WORKDIR /usr/src/app/packages/hoppscotch-backend
-ENV DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder"
-RUN pnpm exec prisma generate
-RUN pnpm run build
-RUN pnpm --filter=hoppscotch-backend deploy /dist/backend --prod --legacy
-WORKDIR /dist/backend
-RUN pnpm exec prisma generate
-
-FROM node_base AS backend
+FROM alpine:3.24.4 AS backend
+RUN apk add --no-cache ca-certificates libgcc libssl3 libcrypto3 curl bash tini
 # Install caddy
 COPY --from=caddy_builder /tmp/caddy-build/cmd/caddy/caddy /usr/bin/caddy
-COPY --from=base_builder  /usr/src/app/packages/hoppscotch-backend/backend.Caddyfile /etc/caddy/backend.Caddyfile
+COPY packages/hoppscotch-backend/backend.Caddyfile /etc/caddy/backend.Caddyfile
 COPY --from=backend_builder /dist/backend /dist/backend
-COPY --from=base_builder /usr/src/app/packages/hoppscotch-backend/prod_run.mjs /dist/backend
+
 
 # Remove the env file to avoid backend copying it in and using it
 ENV PRODUCTION="true"
@@ -223,7 +224,9 @@ ENV XDG_CONFIG_HOME=/tmp
 
 WORKDIR /dist/backend
 
-CMD ["node", "prod_run.mjs"]
+COPY packages/hoppscotch-backend/launch.sh /dist/backend/launch.sh
+ENTRYPOINT ["/sbin/tini", "-g", "--"]
+CMD ["bash", "/dist/backend/launch.sh"]
 EXPOSE 80
 EXPOSE 3170
 
@@ -312,6 +315,7 @@ EXPOSE 3100
 
 
 FROM node_base AS aio
+RUN apk add --no-cache libgcc libssl3 libcrypto3
 
 # Caddy install
 COPY --from=caddy_builder /tmp/caddy-build/cmd/caddy/caddy /usr/bin/caddy
@@ -328,7 +332,7 @@ LABEL org.opencontainers.image.source="https://github.com/hoppscotch/hoppscotch"
 # Backend files
 COPY --from=base_builder /usr/src/app/packages/hoppscotch-backend/backend.Caddyfile /etc/caddy/backend.Caddyfile
 COPY --from=backend_builder /dist/backend /dist/backend
-COPY --from=base_builder /usr/src/app/packages/hoppscotch-backend/prod_run.mjs /dist/backend
+
 
 # Static Server
 COPY --from=webapp_server_builder /usr/src/app/packages/hoppscotch-selfhost-web/webapp-server/webapp-server /usr/local/bin/

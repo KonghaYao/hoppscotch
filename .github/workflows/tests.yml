@@ -43,3 +43,50 @@ jobs:
 
       - name: Run tests
         run: pnpm test
+
+  rust-backend:
+    name: Rust backend contracts and PostgreSQL workflows
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: testpass
+          POSTGRES_DB: hoppscotch
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 3s --health-timeout 3s --health-retries 12
+    defaults:
+      run:
+        working-directory: packages/hoppscotch-backend/rust
+    env:
+      DATABASE_URL: postgresql://postgres:testpass@127.0.0.1:5432/hoppscotch
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install contract test clients
+        run: |
+          rustup toolchain install 1.91.1 --profile minimal --component rustfmt
+          rustup override set 1.91.1
+          python3 -m pip install websockets==16.0
+          npm install --prefix "$RUNNER_TEMP/contract" --ignore-scripts graphql@16.15.0
+          echo "NODE_PATH=$RUNNER_TEMP/contract/node_modules" >> "$GITHUB_ENV"
+      - name: Compile and test
+        run: |
+          cargo fmt --check
+          cargo build --locked
+          cargo test --locked
+      - name: Compare against pre-migration responses
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'CREATE DATABASE comparison'
+          DATABASE_URL="${DATABASE_URL%/*}/comparison" bash tests/run.sh tests/compare_workflows.py
+      - name: Run HTTP, WebSocket, SMTP and database upgrade scenarios
+        run: bash tests/coverage.sh
