@@ -64,9 +64,12 @@ def exercise(binary, server, path):
         fcntl.ioctl(slave, termios.TIOCSWINSZ, size)
         before = termios.tcgetattr(slave)
         url = f"http://127.0.0.1:{server.server_port}/{path}"
+        # A session leader can acquire this PTY when libuv reopens it. Darwin
+        # revokes its slave on session exit, before we can check the restored
+        # settings. A separate process group still lets us clean up the tree.
         child = subprocess.Popen(
             [binary, "tui", url],
-            stdin=slave, stdout=slave, stderr=slave, start_new_session=True,
+            stdin=slave, stdout=slave, stderr=slave, process_group=0,
             env={**os.environ, "TERM": "xterm-256color", "NO_PROXY": "127.0.0.1"},
         )
         expect(b"Hoppscotch", url.encode())
