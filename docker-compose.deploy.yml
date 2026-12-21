@@ -39,7 +39,7 @@ services:
       [
         "sh",
         "-c",
-        "pnpm exec prisma migrate deploy && node /usr/src/app/aio_run.mjs",
+        "/dist/backend/hoppscotch-backend migrate && node /usr/src/app/aio_run.mjs",
       ]
     healthcheck:
       test:
