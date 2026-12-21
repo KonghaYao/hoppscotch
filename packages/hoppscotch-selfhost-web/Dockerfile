@@ -1,11 +1,24 @@
-# Initial stage, just build the app
-FROM node:lts as builder
+# NSH 0.9 needs glibc 2.39. Its Web assets are architecture-independent.
+FROM --platform=$BUILDPLATFORM node:24-trixie-slim AS nsh_builder
+WORKDIR /src
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates python3 && rm -rf /var/lib/apt/lists/*
+COPY mise.lock ./
+COPY scripts/install-nsh.py ./scripts/
+RUN python3 scripts/install-nsh.py /opt/nsh
+ENV PATH="/opt/nsh/bin:${PATH}" NSH_RUNTIME=/opt/nsh/runtime
+COPY scripts/nsh.mjs ./scripts/
+COPY packages/hoppscotch-nsh ./packages/hoppscotch-nsh
+RUN node scripts/nsh.mjs build
+
+FROM node:24-trixie AS builder
 
 WORKDIR /usr/src/app
 
-RUN npm i -g pnpm
+RUN corepack enable pnpm
 
 COPY . .
+COPY --from=nsh_builder /src/packages/hoppscotch-nsh/.nsh/site ./packages/hoppscotch-nsh/.nsh/site
+ENV HOPP_NSH_PREBUILT=1
 RUN pnpm install --force --frozen-lockfile
 
 WORKDIR /usr/src/app/packages/hoppscotch-selfhost-web/

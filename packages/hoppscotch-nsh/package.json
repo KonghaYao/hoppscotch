@@ -1,0 +1,14 @@
+{
+  "name": "@hoppscotch/nsh",
+  "version": "2026.11.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../../scripts/nsh.mjs build",
+    "test": "nsh test tests",
+    "check": "nsh check"
+  },
+  "dependencies": {
+    "vue": "3.5.41"
+  }
+}

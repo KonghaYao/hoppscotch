@@ -264,6 +264,8 @@ _Add-ons are developed and maintained under **[Hoppscotch Organization](https://
 
 ## Developing
 
+See the [NSH frontend guide](packages/hoppscotch-nsh/README.md) for the locked toolchain, Web and admin builds, and Chromium tests against Rust.
+
 See the [Rust backend guide](packages/hoppscotch-backend/README.md) for build, migration and end-to-end test commands.
 
 Follow our [self-hosting documentation](https://docs.hoppscotch.io/documentation/self-host/getting-started) to get started with the development environment.

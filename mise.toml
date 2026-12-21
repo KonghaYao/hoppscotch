@@ -1,0 +1,61 @@
+min_version = "2026.12.1"
+
+[tools]
+node = "24.22.3"
+python = "3.12.16"
+
+[tools."http:nsh"]
+version = "0.9.0"
+strip_components = 1
+bin_path = "bin"
+
+[tools."http:nsh".platforms.linux-x64]
+url = "https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-linux-x86_64.tar.gz"
+checksum = "sha256:d6fd87bed647299bafbe81da9b1f5d65a035e4c8af420a237c285cbd632cd200"
+
+[tools."http:nsh".platforms.linux-arm64]
+url = "https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-linux-arm64.tar.gz"
+checksum = "sha256:5b9b3d87e7d710413bea63b3a50f16906da379d2f5180a9031a9e422ae5445a0"
+
+[tools."http:nsh".platforms.macos-arm64]
+url = "https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-macos-arm64.tar.gz"
+checksum = "sha256:eed54ce5bdcafee33fcc99d63203b5bfcae478cb805c72df35c8b65aa27a9913"
+
+[tools."http:nsh".platforms.macos-x64]
+url = "https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-macos-x86_64.tar.gz"
+checksum = "sha256:e27d99b9fc0570549ad4589099aa2162baebabd48396e5487ceb6a462c3ee061"
+
+# The Web runtime is a separate release asset. Resolve it here so builds
+# use the same verified bytes with or without network access.
+[tools."http:nsh-web"]
+version = "0.9.0"
+strip_components = 1
+url = "https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-web.tar.gz"
+checksum = "sha256:25b0b940799c221c70b54a1e4716808fce2d1c844f84216d46f3bdda8ecfb32f"
+
+[env]
+NSH_RUNTIME = { value = '{{tools["http:nsh-web"].path}}/runtime', tools = true }
+
+[tasks.dev]
+description = "Start the NSH web and admin development hosts"
+run = "pnpm --parallel --filter @hoppscotch/selfhost-web --filter hoppscotch-sh-admin dev"
+
+[tasks.check]
+description = "Type-check the NSH surfaces"
+run = "pnpm nsh:check"
+
+[tasks.test]
+description = "Run headless NSH UI tests"
+run = "pnpm nsh:test"
+
+[tasks."test:e2e"]
+description = "Run browser workflows against Rust and disposable PostgreSQL"
+run = "pnpm nsh:e2e"
+
+[tasks.build]
+description = "Build both web applications with NSH"
+run = "pnpm generate"
+
+[tasks.verify]
+description = "Check, test and package the NSH application"
+run = "pnpm nsh:verify"

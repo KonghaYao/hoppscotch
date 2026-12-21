@@ -69,6 +69,11 @@ the original backend. The Rust server has no runtime dependency on it.
 
 ## Browser regression tests
 
+Run `mise run test:e2e` from the repository root for the full NSH browser suite.
+See the [frontend guide](../../../hoppscotch-nsh/README.md) for the locked NSH
+tools and reference comparisons. For the individual smoke tests below, use
+a shell with the same NSH tools and runtime on PATH and in NSH_RUNTIME.
+
 Use Python Playwright 1.62 and Chromium (`python3 -m playwright install chromium`
 or set CHROMIUM to an existing executable). Install the pnpm workspace first.
 Each invocation below requires its own empty database. Both scenarios run a

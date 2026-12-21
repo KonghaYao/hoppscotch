@@ -15,8 +15,9 @@
           :inert="workspaceOverlayActive"
         >
           <Pane
+            v-if="mdAndLarger"
             style="width: auto; height: auto"
-            class="hidden !overflow-auto md:flex md:flex-col"
+            class="flex shrink-0 flex-col !overflow-auto"
           >
             <AppSidenav />
           </Pane>
@@ -59,7 +60,7 @@
         style="height: auto"
         class="fixed inset-x-0 bottom-0 z-10 flex flex-col !overflow-auto"
       >
-        <AppSidenav />
+        <AppSidenav mobile />
       </Pane>
     </Splitpanes>
     <AppActionHandler />
@@ -122,7 +123,7 @@ const rightSidebar = useSetting("SIDEBAR")
 const columnLayout = useSetting("COLUMN_LAYOUT")
 
 const breakpoints = useBreakpoints(breakpointsTailwind)
-const mdAndLarger = breakpoints.greater("md")
+const mdAndLarger = breakpoints.greaterOrEqual("md")
 
 const toast = useToast()
 const t = useI18n()
@@ -274,31 +275,12 @@ hookKeybindingsListener()
   margin-bottom: 4.2rem;
 }
 
-.spacer-medium {
-  margin-bottom: 4.8rem;
-}
-
-.spacer-large {
-  margin-bottom: 5.5rem;
-}
-
 .spacer-expand {
   margin-bottom: 2.9rem;
 }
 
 @media screen and (min-width: 768px) {
-  .spacer-small {
-    margin-bottom: 0;
-  }
-
-  .spacer-medium {
-    margin-bottom: 0;
-  }
-
-  .spacer-large {
-    margin-bottom: 0;
-  }
-
+  .spacer-small,
   .spacer-expand {
     margin-bottom: 0;
   }

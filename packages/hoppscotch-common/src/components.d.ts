@@ -174,6 +174,7 @@ declare module 'vue' {
     GraphqlFields: typeof import('./components/graphql/Fields.vue')['default']
     GraphqlHeaders: typeof import('./components/graphql/Headers.vue')['default']
     GraphqlImplementsInterfaces: typeof import('./components/graphql/ImplementsInterfaces.vue')['default']
+    GraphqlOperationActions: typeof import('./components/graphql/OperationActions.vue')['default']
     GraphqlQuery: typeof import('./components/graphql/Query.vue')['default']
     GraphqlRequest: typeof import('./components/graphql/Request.vue')['default']
     GraphqlRequestOptions: typeof import('./components/graphql/RequestOptions.vue')['default']

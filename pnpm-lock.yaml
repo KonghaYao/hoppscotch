@@ -1183,6 +1183,12 @@ importers:
         specifier: 7.3.7
         version: 7.3.7(@types/node@24.9.1)(jiti@2.6.1)(sass@1.103.1)(terser@5.46.1)(yaml@2.9.0)
 
+  packages/hoppscotch-nsh:
+    dependencies:
+      vue:
+        specifier: 3.5.44
+        version: 3.5.44(typescript@5.9.3)
+
   packages/hoppscotch-selfhost-web:
     dependencies:
       '@fontsource-variable/inter':
@@ -1309,9 +1315,6 @@ importers:
       '@typescript-eslint/parser':
         specifier: 8.64.0
         version: 8.64.0(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3)
-      '@vitejs/plugin-legacy':
-        specifier: 7.2.1
-        version: 7.2.1(terser@5.46.1)(vite@7.3.7(@types/node@25.9.9)(jiti@2.6.1)(sass@1.103.1)(terser@5.46.1)(yaml@2.9.0))
       '@vitejs/plugin-vue':
         specifier: 6.0.8
         version: 6.0.8(vite@7.3.7(@types/node@25.9.9)(jiti@2.6.1)(sass@1.103.1)(terser@5.46.1)(yaml@2.9.0))(vue@3.5.44(typescript@5.9.3))
@@ -5395,13 +5398,6 @@ packages:
     peerDependencies:
       terser: ^5.4.0
       vite: ^3.0.0
-
-  '@vitejs/plugin-legacy@7.2.1':
-    resolution: {integrity: sha512-CaXb/y0mlfu7jQRELEJJc2/5w2bX2m1JraARgFnvSB2yfvnCNJVWWlqAo6WjnKoepOwKx8gs0ugJThPLKCOXIg==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    peerDependencies:
-      terser: ^5.16.0
-      vite: 7.3.7
 
   '@vitejs/plugin-vue@6.0.8':
     resolution: {integrity: sha512-0ZjgOg7oO6farnNGup7yvoM/YXZV84OZxHAwtflItNa/6zzQyVb5LNxyea3FEKEX2XlagIKzrlH7wwxkKgtiew==}
@@ -15711,25 +15707,6 @@ snapshots:
       systemjs: 6.15.1
       terser: 5.46.1
       vite: 7.3.7(@types/node@25.9.9)(jiti@2.6.1)(sass@1.103.1)(terser@5.46.1)(yaml@2.9.0)
-
-  '@vitejs/plugin-legacy@7.2.1(terser@5.46.1)(vite@7.3.7(@types/node@25.9.9)(jiti@2.6.1)(sass@1.103.1)(terser@5.46.1)(yaml@2.9.0))':
-    dependencies:
-      '@babel/core': 7.29.0
-      '@babel/plugin-transform-dynamic-import': 7.27.1(@babel/core@7.29.0)
-      '@babel/plugin-transform-modules-systemjs': 7.29.8(@babel/core@7.29.0)
-      '@babel/preset-env': 7.29.2(@babel/core@7.29.0)
-      babel-plugin-polyfill-corejs3: 0.13.0(@babel/core@7.29.0)
-      babel-plugin-polyfill-regenerator: 0.6.8(@babel/core@7.29.0)
-      browserslist: 4.29.3
-      browserslist-to-esbuild: 2.1.1(browserslist@4.29.3)
-      core-js: 3.49.0
-      magic-string: 0.30.21
-      regenerator-runtime: 0.14.1
-      systemjs: 6.15.1
-      terser: 5.46.1
-      vite: 7.3.7(@types/node@25.9.9)(jiti@2.6.1)(sass@1.103.1)(terser@5.46.1)(yaml@2.9.0)
-    transitivePeerDependencies:
-      - supports-color
 
   '@vitejs/plugin-vue@6.0.8(vite@7.3.7(@types/node@24.10.1)(jiti@2.6.1)(sass@1.103.1)(terser@5.46.1)(yaml@2.9.0))(vue@3.5.44(typescript@5.9.3))':
     dependencies:

@@ -14,13 +14,18 @@
         :disabled="connected"
         @keyup.enter="onConnectClick"
       />
-      <HoppButtonPrimary
+      <NshSurface
         id="get"
         name="get"
-        :loading="connection.state === 'CONNECTING'"
-        :label="!connected ? t('action.connect') : t('action.disconnect')"
-        class="w-32"
-        @click="onConnectClick"
+        region="graphql"
+        class="h-[2.125rem] w-32 shrink-0"
+        :model="{
+          primary: t('action.connect'),
+          alternate: t('action.disconnect'),
+          pending: connection.state === 'CONNECTING',
+          connected,
+        }"
+        @action="onConnectionAction"
       />
     </div>
   </div>
@@ -62,6 +67,7 @@
 </template>
 
 <script setup lang="ts">
+import NshSurface from "../../../../hoppscotch-nsh/host/NshSurface.vue"
 import { platform } from "~/platform"
 import { useI18n } from "@composables/i18n"
 import { computed, ref, watch } from "vue"
@@ -88,13 +94,14 @@ const url = computed({
   },
 })
 
-const onConnectClick = () => {
-  if (!connected.value) {
-    gqlConnect()
-  } else {
-    disconnect()
-  }
+function onConnectionAction(action: string) {
+  if (connection.state === "CONNECTING") return
+  if (action === "connect" && !connected.value) gqlConnect()
+  if (action === "disconnect" && connected.value) disconnect()
 }
+
+const onConnectClick = () =>
+  onConnectionAction(connected.value ? "disconnect" : "connect")
 
 const gqlConnect = () => {
   const inheritedHeaders =

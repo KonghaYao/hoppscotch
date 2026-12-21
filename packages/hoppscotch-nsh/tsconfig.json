@@ -1,0 +1,5 @@
+{
+  "extends": "./.nsh/tsconfig.json",
+  "include": ["App.tsx", "ui/**/*.tsx", "ui/**/*.ts", "tests/**/*.tsx", "tests/**/*.ts"],
+  "compilerOptions": { "noUnusedLocals": true, "noUnusedParameters": true }
+}

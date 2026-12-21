@@ -1,3 +1,4 @@
+import { nshHost } from '../../scripts/nsh.mjs';
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { FileSystemIconLoader } from 'unplugin-icons/loaders';
@@ -19,12 +20,14 @@ export default defineConfig({
     port: 3100,
   },
   resolve: {
+    dedupe: ['vue'],
     alias: {
       '~': path.resolve(__dirname, '../hoppscotch-sh-admin/src'),
       '@modules': path.resolve(__dirname, '../hoppscotch-sh-admin/src/modules'),
     },
   },
   plugins: [
+    nshHost(true),
     vue(),
     Pages({
       dirs: './src/pages',

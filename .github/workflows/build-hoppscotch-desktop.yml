@@ -53,25 +53,58 @@ env:
   DESKTOP_PATH: ${{ github.workspace }}/packages/hoppscotch-desktop
   BUNDLER_PATH: ${{ github.workspace }}/packages/hoppscotch-desktop/crates/webapp-bundler
 jobs:
-  build-linux:
+  # Share one platform-independent Web package across all desktop bundles,
+  # including Windows. Older checkouts do not require NSH.
+  build-nsh:
     runs-on: ubuntu-24.04
-    if: ${{ inputs.build_linux }}
+    outputs:
+      enabled: ${{ steps.package.outputs.enabled }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           repository: ${{ inputs.repository }}
           ref: ${{ inputs.tag != '' && inputs.tag || inputs.branch }}
           token: ${{ secrets.HOPPSCOTCH_GITHUB_CHECKOUT_TOKEN }}
-      - uses: actions/setup-node@v3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+      - name: Build NSH web assets
+        id: package
+        if: hashFiles('scripts/nsh.mjs') != ''
+        run: |
+          python3 scripts/install-nsh.py "$RUNNER_TEMP/nsh"
+          PATH="$RUNNER_TEMP/nsh/bin:$PATH" NSH_RUNTIME="$RUNNER_TEMP/nsh/runtime" node scripts/nsh.mjs build
+          echo "enabled=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.package.outputs.enabled == '1'
+        with:
+          name: nsh-web
+          path: packages/hoppscotch-nsh/.nsh/site/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  build-linux:
+    needs: build-nsh
+    env:
+      HOPP_NSH_PREBUILT: ${{ needs.build-nsh.outputs.enabled }}
+    runs-on: ubuntu-24.04
+    if: ${{ inputs.build_linux }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.repository }}
+          ref: ${{ inputs.tag != '' && inputs.tag || inputs.branch }}
+          token: ${{ secrets.HOPPSCOTCH_GITHUB_CHECKOUT_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10.18.3
-      - uses: actions-rs/toolchain@v1
-        with:
-          toolchain: nightly
-          override: true
+      - name: Install Rust nightly
+        run: |
+          rustup toolchain install nightly --profile minimal
+          rustup override set nightly
       - name: Install additional tools
         run: |
           curl -LO "https://github.com/tauri-apps/tauri/releases/download/tauri-cli-v2.2.0/cargo-tauri-x86_64-unknown-linux-gnu.tgz"
@@ -117,6 +150,11 @@ jobs:
             echo "No .env found, copied from .env.example template"
           fi
           pnpm install --dir ${{ env.DESKTOP_PATH }}
+      - uses: actions/download-artifact@v4
+        if: needs.build-nsh.outputs.enabled == '1'
+        with:
+          name: nsh-web
+          path: packages/hoppscotch-nsh/.nsh/site/
       - name: Build web app
         run: |
           pnpm install --dir ${{ env.WEB_PATH }}
@@ -155,10 +193,13 @@ jobs:
           name: selfhost-desktop-linux
           path: dist/*
   build-windows:
+    needs: build-nsh
+    env:
+      HOPP_NSH_PREBUILT: ${{ needs.build-nsh.outputs.enabled }}
     runs-on: windows-latest
     if: ${{ inputs.build_windows }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           repository: ${{ inputs.repository }}
           ref: ${{ inputs.tag != '' && inputs.tag || inputs.branch }}
@@ -168,16 +209,14 @@ jobs:
         run: |
           echo "PERL=$((where.exe perl)[0])" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           echo "OPENSSL_SRC_PERL=$((where.exe perl)[0])" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10.18.3
-      - uses: actions-rs/toolchain@v1
-        with:
-          toolchain: nightly
-          override: true
+      - name: Install Rust nightly
+        run: |
+          rustup toolchain install nightly --profile minimal
+          rustup override set nightly
       - name: Download trusted-signing-cli
         if: ${{ inputs.disable_signing != true }}
         shell: pwsh
@@ -216,6 +255,11 @@ jobs:
           pnpm install -f --shamefully-hoist --ignore-scripts
           pnpm --filter hoppscotch-backend generate-gql-sdl
           pnpm install -f --shamefully-hoist --dir ${{ env.DESKTOP_PATH }}
+      - uses: actions/download-artifact@v4
+        if: needs.build-nsh.outputs.enabled == '1'
+        with:
+          name: nsh-web
+          path: packages/hoppscotch-nsh/.nsh/site/
       - name: Build web app
         shell: pwsh
         run: |
@@ -263,24 +307,25 @@ jobs:
           name: selfhost-desktop-windows
           path: dist/*
   build-macos-x64:
+    needs: build-nsh
+    env:
+      HOPP_NSH_PREBUILT: ${{ needs.build-nsh.outputs.enabled }}
     runs-on: macos-latest
     if: ${{ inputs.build_macos_x64 }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           repository: ${{ inputs.repository }}
           ref: ${{ inputs.tag != '' && inputs.tag || inputs.branch }}
           token: ${{ secrets.HOPPSCOTCH_GITHUB_CHECKOUT_TOKEN }}
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10.18.3
-      - uses: actions-rs/toolchain@v1
-        with:
-          toolchain: nightly
-          override: true
+      - name: Install Rust nightly
+        run: |
+          rustup toolchain install nightly --profile minimal
+          rustup override set nightly
       - name: Install Rust target
         run: rustup target add x86_64-apple-darwin
       - name: Install additional tools
@@ -316,6 +361,11 @@ jobs:
             echo "No .env found, copied from .env.example template"
           fi
           pnpm install --dir ${{ env.DESKTOP_PATH }}
+      - uses: actions/download-artifact@v4
+        if: needs.build-nsh.outputs.enabled == '1'
+        with:
+          name: nsh-web
+          path: packages/hoppscotch-nsh/.nsh/site/
       - name: Build web app
         run: |
           pnpm install --dir ${{ env.WEB_PATH }}
@@ -360,24 +410,25 @@ jobs:
           name: selfhost-desktop-macos-x64
           path: dist/*
   build-macos-arm64:
+    needs: build-nsh
+    env:
+      HOPP_NSH_PREBUILT: ${{ needs.build-nsh.outputs.enabled }}
     runs-on: macos-latest
     if: ${{ inputs.build_macos_arm64 }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           repository: ${{ inputs.repository }}
           ref: ${{ inputs.tag != '' && inputs.tag || inputs.branch }}
           token: ${{ secrets.HOPPSCOTCH_GITHUB_CHECKOUT_TOKEN }}
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10.18.3
-      - uses: actions-rs/toolchain@v1
-        with:
-          toolchain: nightly
-          override: true
+      - name: Install Rust nightly
+        run: |
+          rustup toolchain install nightly --profile minimal
+          rustup override set nightly
       - name: Install Rust target
         run: rustup target add aarch64-apple-darwin
       - name: Install additional tools
@@ -413,6 +464,11 @@ jobs:
             echo "No .env found, copied from .env.example template"
           fi
           pnpm install --dir ${{ env.DESKTOP_PATH }}
+      - uses: actions/download-artifact@v4
+        if: needs.build-nsh.outputs.enabled == '1'
+        with:
+          name: nsh-web
+          path: packages/hoppscotch-nsh/.nsh/site/
       - name: Build web app
         run: |
           pnpm install --dir ${{ env.WEB_PATH }}
@@ -461,9 +517,10 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ inputs.build_linux && inputs.build_windows && inputs.build_macos_x64 && inputs.build_macos_arm64 }}
     steps:
-      - name: Download all artifacts
+      - name: Download desktop artifacts
         uses: actions/download-artifact@v4
         with:
+          pattern: selfhost-desktop-*
           path: artifacts
       - name: Create update manifest
         run: |

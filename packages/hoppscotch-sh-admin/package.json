@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm exec npm-run-all -p -l dev:*",
-    "dev:vite": "vite",
+    "do-dev": "pnpm run dev",
     "dev:gql-codegen": "graphql-codegen --require dotenv/config --config gql-codegen.yml --watch dotenv_config_path=\"../../.env\"",
     "gql-codegen": "graphql-codegen --require dotenv/config --config gql-codegen.yml dotenv_config_path=\"../../.env\"",
     "postinstall": "pnpm run gql-codegen",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "node ../../scripts/nsh.mjs admin",
+    "preview": "vite preview",
+    "dev:nsh": "node ../../scripts/nsh.mjs admin --dev"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",

@@ -96,6 +96,7 @@ export enum MediaType {
   TEXT_CSS = "text/css",
   TEXT_CSV = "text/csv",
   APPLICATION_JSON = "application/json",
+  APPLICATION_GRAPHQL_RESPONSE_JSON = "application/graphql-response+json",
   APPLICATION_LD_JSON = "application/ld+json",
   APPLICATION_XML = "application/xml",
   TEXT_XML = "text/xml",
@@ -487,14 +488,15 @@ export const body = {
   body: (
     body: ArrayBuffer | Uint8Array,
     contentType?: MediaType | string
-  ): RelayResponseBody => ({
-    body: new Uint8Array(body),
-    mediaType:
-      typeof contentType === "string"
-        ? (Object.values(MediaType).find((t) => contentType.includes(t)) ??
-          MediaType.APPLICATION_OCTET)
-        : (contentType ?? MediaType.APPLICATION_OCTET),
-  }),
+  ): RelayResponseBody => {
+    const mime = contentType?.split(";", 1)[0].trim().toLowerCase()
+    return {
+      body: new Uint8Array(body),
+      mediaType:
+        Object.values(MediaType).find((type) => type === mime) ??
+        MediaType.APPLICATION_OCTET,
+    }
+  },
 }
 
 export const transform = {

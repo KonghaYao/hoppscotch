@@ -68,15 +68,18 @@
       </div>
     </div>
     <div class="mt-2 flex sm:mt-0">
-      <HoppButtonPrimary
+      <NshSurface
         id="send"
         v-tippy="{ theme: 'tooltip', delay: [500, 20], allowHTML: true }"
         :title="`${t('action.send')} <kbd>${getSpecialKey()}</kbd><kbd>↩</kbd>`"
-        :label="`${
-          !isTabResponseLoading ? t('action.send') : t('action.cancel')
-        }`"
-        class="min-w-[5rem] flex-1 rounded-r-none"
-        @click="!isTabResponseLoading ? newSendRequest() : cancelRequest()"
+        region="rest"
+        class="h-[2.125rem] min-w-[5rem] flex-1"
+        :model="{
+          primary: t('action.send'),
+          alternate: t('action.cancel'),
+          pending: isTabResponseLoading,
+        }"
+        @action="onRequestAction"
       />
       <span class="flex">
         <tippy
@@ -236,6 +239,7 @@
 </template>
 
 <script setup lang="ts">
+import NshSurface from "../../../../hoppscotch-nsh/host/NshSurface.vue"
 import { useI18n } from "@composables/i18n"
 import { useSetting } from "@composables/settings"
 import { useReadonlyStream, useStreamSubscriber } from "@composables/stream"
@@ -646,10 +650,15 @@ const saveRequest = async () => {
 
 const request = ref<HoppRESTRequest | null>(null)
 
-defineActionHandler("request.send-cancel", () => {
-  if (!loading.value) newSendRequest()
-  else cancelRequest()
-})
+function onRequestAction(action: string) {
+  // Discard a stale press if the response finished while it was in transit.
+  if (action === "send" && !isTabResponseLoading.value) newSendRequest()
+  if (action === "cancel" && isTabResponseLoading.value) cancelRequest()
+}
+
+defineActionHandler("request.send-cancel", () =>
+  onRequestAction(isTabResponseLoading.value ? "cancel" : "send")
+)
 defineActionHandler("request.reset", clearContent)
 defineActionHandler("request.share-request", shareRequest)
 defineActionHandler("request.method.next", cycleDownMethod)

@@ -87,14 +87,23 @@ def workspaces(page, uid, address):
     page.get_by_text("Rename", exact=True).click()
     heading = page.get_by_role("heading", name=team + " renamed", exact=True)
     expect(heading).to_be_visible()
-    page.reload()
-    expect(heading).to_be_visible()
+    # The members tab preloads Metrics for its invite dialog. Finish that
+    # query before the next scenario inserts a user and opens the dashboard.
+    # Otherwise its in-flight response can be mistaken for dashboard data.
+    with page.expect_response(
+        lambda r: r.url == ROOT + "/graphql" and r.request.method == "POST"
+        and r.request.post_data_json.get("operationName") == "Metrics"
+    ) as preload:
+        page.reload()
+        expect(heading).to_be_visible()
+    response = preload.value
+    assert response.status == 200 and not response.json().get("errors")
     assert db(f"""SELECT name FROM "Team" WHERE id='{tid}'""") == team + " renamed"
     print("PASS rename workspace and verify persistence after reload")
     capture(page, "renamed")
 
 
-def run_ui(smtp):
+def run_ui(smtp, extra_actions=None):
     uid, _ = user(admin=True)
     address = f"{uid}@example.org"
     db("""UPDATE "InfraConfig" SET
@@ -105,8 +114,8 @@ def run_ui(smtp):
         browser = pw.chromium.launch(executable_path=CHROMIUM, args=["--disable-dev-shm-usage"])
         print("Chromium", browser.version)
         ctx = browser.new_context(locale="en-US", viewport={"width": 1440, "height": 900})
-        ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(
-            (ADMIN + "/", ROOT + "/")) else route.abort())
+        ctx.route("**/*", lambda route: route.continue_() if route.request.url == ADMIN
+                  or route.request.url.startswith((ADMIN + "/", ROOT + "/")) else route.abort())
         page = ctx.new_page()
         page.set_default_timeout(12000)
         failures = []
@@ -129,12 +138,16 @@ def run_ui(smtp):
         try:
             sign_in(page, ctx, smtp, address)
             workspaces(page, uid, address)
+            if extra_actions:
+                extra_actions(page, uid, smtp)
             assert not failures, failures
             successful = {op for op, status in requests if status == 200}
             assert {"Me", "Metrics", "CreateTeam", "RenameTeam", "TeamInfo", "/v1/auth/verify"} <= successful
             assert requests["/v1/auth/signin", 201] == requests["/v1/auth/refresh", 200] == 1
         except Exception:
-            capture(page, "failed")
+            # Extra scenarios can have a newly issued token on screen.
+            if not extra_actions:
+                capture(page, "failed")
             raise
         finally:
             print("Backend requests", sorted(requests.items()))
@@ -143,6 +156,14 @@ def run_ui(smtp):
 
 class SpaHandler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
+        prefix = urllib.parse.urlparse(ADMIN).path
+        if self.path == prefix:
+            self.send_response(301)
+            self.send_header("Location", prefix + "/")
+            return self.end_headers()
+        if not self.path.startswith(prefix + "/"):
+            return self.send_error(404)
+        self.path = self.path.removeprefix(prefix)
         if not Path(self.translate_path(self.path)).is_file():
             self.path = "/index.html"
         super().do_GET()
@@ -151,7 +172,7 @@ class SpaHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-if __name__ == "__main__":
+def run_browser(extra_actions=None):
     url = urllib.parse.urlparse(ADMIN)
     dist = Path(os.environ["ADMIN_DIST"]).resolve(strict=True)
     assert (dist / "index.html").is_file() and url.hostname in ("localhost", "127.0.0.1")
@@ -166,7 +187,11 @@ if __name__ == "__main__":
         threading.Thread(target=smtp.serve_forever, daemon=True).start()
         try:
             with test_settings(smtp.server_address[1]):
-                run_ui(smtp)
+                run_ui(smtp, extra_actions)
         finally:
             smtp.shutdown()
             httpd.shutdown()
+
+
+if __name__ == "__main__":
+    run_browser()

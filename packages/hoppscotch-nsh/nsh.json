@@ -1,0 +1,8 @@
+{
+  "name": "Hoppscotch",
+  "id": "io.hoppscotch.workspace",
+  "version": "2026.11.1",
+  "build": 1,
+  "capabilities": { "host": ["action"] },
+  "web": { "history": false }
+}
