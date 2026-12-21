@@ -4,6 +4,7 @@ import * as E from "fp-ts/Either";
 
 import { version } from "../package.json";
 import { test } from "./commands/test";
+import { tui } from "./commands/tui";
 import { handleError } from "./handlers/error";
 
 const accent = chalk.greenBright;
@@ -25,7 +26,7 @@ const program = new Command();
 
 program
   .name("hopp")
-  .version(version, "-v, --ver", "see the current version of hopp-cli")
+  .version(version, "-v, --version", "see the current version of hopp-cli")
   .usage("[options or commands] arguments")
   .addHelpText("beforeAll", CLI_BEFORE_ALL_TXT)
   .addHelpText("after", CLI_AFTER_ALL_TXT)
@@ -46,6 +47,20 @@ program.exitOverride().configureOutput({
 /**
  * * CLI Commands
  */
+program
+  .command("tui")
+  .argument("[url]", "initial HTTP or HTTPS endpoint")
+  .description("open the interactive HTTP workbench and collection runner")
+  .allowExcessArguments(false)
+  .action(async (url?: string) => {
+    try {
+      await tui(url);
+    } catch (err) {
+      console.error(E.toError(err).message);
+      process.exitCode = 1;
+    }
+  });
+
 program
   .command("test")
   .argument(
@@ -103,6 +118,8 @@ program
 
 export const cli = async (args: string[]) => {
   try {
+    // Keep the original --ver spelling without changing collection options.
+    if (args[2] === "--ver") args = [...args.slice(0, 2), "--version", ...args.slice(3)];
     await program.parseAsync(args);
   } catch (e) {}
 };

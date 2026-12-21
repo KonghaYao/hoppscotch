@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+self=$0
+while [ -L "$self" ]; do
+  dest=$(readlink "$self")
+  case "$dest" in
+    /*) self=$dest ;;
+    *) self=$(dirname "$self")/$dest ;;
+  esac
+done
+base=$(CDPATH= cd -P "$(dirname "$self")/../libexec" && pwd)
+case "$(basename "$self")" in
+  hopp-tui)
+    case "${1-}" in
+      --version|--ver|-v) ;;
+      *) set -- tui "$@" ;;
+    esac ;;
+esac
+exec "$base/node" --no-node-snapshot "$base/app/bin/hopp.js" "$@"

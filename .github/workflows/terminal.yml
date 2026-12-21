@@ -1,0 +1,156 @@
+name: Terminal CLI and TUI
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the tested version from main to GitHub Releases
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'packages/hoppscotch-cli/**'
+      - 'scripts/terminal/**'
+      - '.github/workflows/terminal.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terminal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: pnpm/action-setup@v4
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+        with:
+          version: 2026.12.1
+          install: false
+          env: false
+          cache: false
+      - name: Install the CLI, data model and script sandbox
+        run: pnpm --filter '@hoppscotch/cli...' install --frozen-lockfile
+      - name: Build CLI and check types
+        run: |
+          pnpm --filter @hoppscotch/cli build
+          pnpm --filter @hoppscotch/cli run do-typecheck
+      - name: Run CLI regression suite
+        if: matrix.runner == 'ubuntu-24.04'
+        run: pnpm --filter @hoppscotch/cli exec vitest run
+      - name: Package and install the archive with mise
+        run: |
+          node scripts/terminal/package.mjs "$RUNNER_TEMP/artifacts"
+          python3 scripts/terminal/check_archive.py "$RUNNER_TEMP"/artifacts/*.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terminal-${{ matrix.runner }}
+          path: ${{ runner.temp }}/artifacts/*.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: terminal-*
+          path: artifacts
+          merge-multiple: true
+      - name: Publish four tested archives for this exact commit
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./packages/hoppscotch-cli/package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "Refusing to overwrite v$version"
+            exit 1
+          fi
+          cd artifacts
+          for file in hoppscotch-{linux,macos}-{amd64,arm64}.tar.gz; do
+            test -s "$file"
+          done
+          sha256sum *.tar.gz > SHA256SUMS
+          {
+            echo "Hoppscotch terminal workbench and collection runner for Linux and macOS (x64 and arm64)."
+            echo
+            echo '~~~sh'
+            echo "mise use -g github:$GITHUB_REPOSITORY@$version"
+            echo 'hopp --version'
+            echo 'hopp tui'
+            echo 'hopp test collection.json'
+            echo '~~~'
+            echo
+            echo "Includes Node.js and the native script sandbox. [Terminal guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/packages/hoppscotch-cli/README.md)."
+          } > notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --latest \
+            --title "Hoppscotch TUI + CLI v$version" --notes-file notes.md \
+            *.tar.gz SHA256SUMS
+
+  install:
+    name: Verify published mise install (${{ matrix.runner }})
+    needs: publish
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+        with:
+          version: 2026.12.1
+          install: false
+          env: false
+          cache: false
+      - name: Install from the public release and exercise both commands
+        env:
+          VERSION: ${{ needs.publish.outputs.version }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tool="github:$GITHUB_REPOSITORY@$VERSION"
+          mise use -g "$tool"
+          test "$(mise exec -- hopp --version)" = "$VERSION"
+          test "$(mise exec -- hopp-tui --version)" = "$VERSION"
+          node source/scripts/terminal/probe.mjs "$(mise which hopp)" "$VERSION"
+          python3 source/scripts/terminal/pty_smoke.py "$(mise which hopp)"

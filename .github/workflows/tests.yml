@@ -88,7 +88,33 @@ jobs:
       - name: Run HTTP, WebSocket, SMTP and database upgrade scenarios
         run: bash tests/coverage.sh
 
+  web-scope:
+    name: Check for changes outside the terminal distribution
+    runs-on: ubuntu-24.04
+    outputs:
+      terminal_only: ${{ steps.scope.outputs.terminal_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Fall back to the full browser suite for an unknown base or mixed push.
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            git diff --no-renames --name-only "$BASE" HEAD > "$RUNNER_TEMP/changed"
+            terminal='^(packages/hoppscotch-cli/|scripts/terminal/|\.github/workflows/terminal\.yml$)'
+            if grep -Eq "$terminal" "$RUNNER_TEMP/changed" &&
+               ! grep -Evq "$terminal|^\.github/workflows/tests\.yml$|^README\.md$" "$RUNNER_TEMP/changed"; then
+              echo "terminal_only=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
   nsh-frontend:
+    needs: web-scope
+    if: needs.web-scope.outputs.terminal_only != 'true'
     name: NSH and Chromium workflows against the Rust API
     runs-on: ubuntu-24.04
     timeout-minutes: 45

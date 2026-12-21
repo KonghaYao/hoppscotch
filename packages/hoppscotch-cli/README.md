@@ -1,9 +1,55 @@
 # Hoppscotch CLI <font size=2><sup>ALPHA</sup></font>
 
-A CLI to run Hoppscotch Test Scripts in CI environments.
+Run collections in CI or open a keyboard-driven workbench for HTTP requests.
+
+## Install with mise
+
+Run these commands from outside the source tree. The release includes a matching Node.js runtime and native script sandbox for Linux (glibc) and macOS on x64 and arm64.
+
+```sh
+mise use -g github:KonghaYao/hoppscotch@0.31.5
+mise exec -- hopp --version
+mise exec -- hopp tui
+```
+
+In a shell with mise activated, use `hopp` and `hopp-tui` directly. For a single invocation without changing your configuration, run `mise x github:KonghaYao/hoppscotch@0.31.5 -- hopp test collection.json`. A source checkout still uses Node and pnpm for development.
+
+### Interactive terminal
+
+Open `hopp tui [url]` or `hopp-tui [url]` in an interactive terminal. Supplying a URL pre-fills the editor. Press Enter to confirm an edit and press Enter again to send.
+
+| Key | Action |
+| --- | --- |
+| u / m | Edit URL / cycle HTTP method |
+| h / b | Edit a JSON object of string headers / edit the request body |
+| Enter or s | Send a request |
+| Esc | Cancel a request or discard an edit |
+| Ctrl+U | Clear the field being edited |
+| ↑ ↓ / PgUp PgDn | Scroll the response and headers |
+| x | Clear the response |
+| c | Run a trusted local collection with an optional environment file |
+| q / Ctrl+C | Quit from the workbench / interrupt |
+
+For GraphQL, use POST with a JSON body and a Content-Type of application/json, or run a collection. Interactive requests time out after 30 seconds and show the first 128 KiB of the body. Redirects are displayed for inspection. Header and body values are visible while editing. The workbench does not persist credentials or request history.
+
+### Build a terminal release
+
+Use the Terminal CLI and TUI workflow on main. Leave publish disabled for a dry run. The build uses just the CLI, data model and scripting sandbox. Each runner installs its archive with mise and checks both commands before publication. Publishing uses the version in this package, then verifies installation again from GitHub Releases. The workflow does not publish to npm.
+
+To reproduce from the repository root on a supported host with Node 22, pnpm, Python 3.12 and mise installed, run
+
+```sh
+pnpm --filter '@hoppscotch/cli...' install --frozen-lockfile
+pnpm --filter @hoppscotch/cli test
+node scripts/terminal/package.mjs ./artifacts
+python3 scripts/terminal/check_archive.py ./artifacts/*.tar.gz
+```
+
+Use an empty output directory. If Node is installed without its license, set `NODE_LICENSE` to the LICENSE file for that specific Node.js release.
 
 ### **Commands:**
 
+- `hopp tui [url]` opens the interactive workbench.
 - `hopp test [options] [file]`: testing hoppscotch collection.json file
 
 ### **Usage:**
@@ -14,7 +60,7 @@ hopp [options or commands] arguments
 
 ### **Options:**
 
-- `-v`, `--ver`: see the current version of the CLI
+- `-v`, `--version`, `--ver`: see the current version of the CLI
 - `-h`, `--help`: display help for command
 
 ## **Command Descriptions:**

@@ -262,6 +262,16 @@ _Add-ons are developed and maintained under **[Hoppscotch Organization](https://
 2. Click "Send" to simulate the request
 3. View the response
 
+## Terminal
+
+Install the [TUI and CLI](packages/hoppscotch-cli/README.md) from this fork’s GitHub Releases with mise on Linux or macOS.
+
+```sh
+mise use -g github:KonghaYao/hoppscotch@0.31.5
+mise exec -- hopp tui
+mise exec -- hopp test collection.json
+```
+
 ## Developing
 
 See the [NSH frontend guide](packages/hoppscotch-nsh/README.md) for the locked toolchain, Web and admin builds, and Chromium tests against Rust.
