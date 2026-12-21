@@ -1,36 +1,34 @@
 # Hoppscotch CLI <font size=2><sup>ALPHA</sup></font>
 
-Run collections in CI or open a keyboard-driven workbench for HTTP requests.
+Run collections in CI or use the mouse to build and send HTTP requests in your terminal.
 
 ## Install with mise
 
 Run these commands from outside the source tree. The release includes a matching Node.js runtime and native script sandbox for Linux (glibc) and macOS on x64 and arm64.
 
 ```sh
-mise use -g github:KonghaYao/hoppscotch@0.31.5
+mise use -g github:KonghaYao/hoppscotch@0.31.6
 mise exec -- hopp --version
 mise exec -- hopp tui
 ```
 
-In a shell with mise activated, use `hopp` and `hopp-tui` directly. For a single invocation without changing your configuration, run `mise x github:KonghaYao/hoppscotch@0.31.5 -- hopp test collection.json`. A source checkout still uses Node and pnpm for development.
+In a shell with mise activated, use `hopp` and `hopp-tui` directly. For a single invocation without changing your configuration, run `mise x github:KonghaYao/hoppscotch@0.31.6 -- hopp test collection.json`. A source checkout still uses Node and pnpm for development.
 
 ### Interactive terminal
 
-Open `hopp tui [url]` or `hopp-tui [url]` in an interactive terminal. Supplying a URL pre-fills the editor. Press Enter to confirm an edit and press Enter again to send.
+Open `hopp tui [url]` or `hopp-tui [url]` in a terminal with SGR mouse support. The URL is prefilled without sending anything. Use at least 56 columns and 16 rows. Wide terminals show the request and response side by side. In a stacked layout, drag the horizontal divider to resize the panels.
 
-| Key | Action |
-| --- | --- |
-| u / m | Edit URL / cycle HTTP method |
-| h / b | Edit a JSON object of string headers / edit the request body |
-| Enter or s | Send a request |
-| Esc | Cancel a request or discard an edit |
-| Ctrl+U | Clear the field being edited |
-| ↑ ↓ / PgUp PgDn | Scroll the response and headers |
-| x | Clear the response |
-| c | Run a trusted local collection with an optional environment file |
-| q / Ctrl+C | Quit from the workbench / interrupt |
+![Hoppscotch with session history, query parameters and a formatted response from a local example server](docs/terminal.png)
 
-For GraphQL, use POST with a JSON body and a Content-Type of application/json, or run a collection. Interactive requests time out after 30 seconds and show the first 128 KiB of the body. Redirects are displayed for inspection. Header and body values are visible while editing. The workbench does not persist credentials or request history.
+1. Click the method dropdown and the URL field, or click **Use example URL**. Double-click a field to select all its text. Drag to select a range. Edits take effect immediately.
+2. Click **Params** or **Headers** to edit a table. Toggle a row to include or exclude it. The enabled query parameters and the URL update together. **Body** accepts multiline input. **Use JSON** sets the request Content-Type. For GraphQL, select POST and enter the query as JSON.
+3. Click **Send** or **Cancel**. Inspect **Pretty**, **Raw** or the response **Headers**. Scroll with the wheel or drag the scrollbar. **Copy** requests a clipboard write for the visible tab using OSC 52, subject to terminal support and permissions.
+4. Select **History** or click a recent request in the sidebar to reuse it without resending. **+ New** starts a fresh request. **Light** and **Dark** switch between the [Peri themes](PERI-NOTICE).
+5. Open **Collection**, click **Browse** for a trusted local collection and optionally an environment file, then **Run**. The workbench runs the same `hopp test` command and shows its output and exit code. Use **Cancel**, **Back**, **Run again** or **Close** as needed.
+
+**Quit** leaves the workbench. Tab and Shift+Tab move focus, Enter activates a focused button, Escape dismisses a popup and Ctrl+C exits. If mouse input is intercepted by a terminal multiplexer, enable its mouse support.
+
+Requests time out after 30 seconds. The response preview is limited to 128 KiB and does not automatically follow redirects. History keeps up to 24 successful HTTP exchanges in memory, including the entered credentials and bodies. **Clear** in History drops these entries. Nothing is written to a history file.
 
 ### Build a terminal release
 

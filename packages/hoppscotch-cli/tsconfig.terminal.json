@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true
+  },
+  "files": ["src/commands/tui.ts"],
+  "include": ["src/terminal/**/*.ts", "src/__tests__/unit/terminal-*.spec.ts"],
+  "exclude": ["node_modules", "dist"]
+}

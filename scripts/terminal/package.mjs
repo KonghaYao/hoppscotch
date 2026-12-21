@@ -67,13 +67,18 @@ try {
   copyFileSync(nodeLicense, join(lib, "NODE-LICENSE"));
   copyFileSync(join(root, "LICENSE"), join(stage, "LICENSE"));
   copyFileSync(join(cli, "README.md"), join(stage, "README.md"));
+  mkdirSync(join(stage, "docs"));
+  copyFileSync(join(cli, "docs/terminal.png"), join(stage, "docs/terminal.png"));
+  for (const name of ["PERI-LICENSE", "PERI-NOTICE"]) {
+    copyFileSync(join(cli, name), join(stage, name));
+  }
 
   for (const name of ["hopp", "hopp-tui"]) {
     copyFileSync(join(root, "scripts/terminal/hopp"), join(bin, name));
     chmodSync(join(bin, name), 0o755);
   }
   const archive = join(out, `hoppscotch-${platform}-${cpu}.tar.gz`);
-  execFileSync("tar", ["-czf", archive, "-C", stage, "bin", "libexec", "LICENSE", "README.md"], {
+  execFileSync("tar", ["-czf", archive, "-C", stage, "bin", "libexec", "LICENSE", "README.md", "docs", "PERI-LICENSE", "PERI-NOTICE"], {
     env: { ...process.env, COPYFILE_DISABLE: "1" },
   });
   console.log(archive);

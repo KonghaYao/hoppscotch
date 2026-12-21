@@ -104,7 +104,8 @@ jobs:
           done
           sha256sum *.tar.gz > SHA256SUMS
           {
-            echo "Hoppscotch terminal workbench and collection runner for Linux and macOS (x64 and arm64)."
+            echo "Hoppscotch TUI and collection runner for Linux and macOS (x64 and arm64)."
+            echo "Click to edit requests, select files, send or cancel, and inspect responses. Includes Peri light and dark themes."
             echo
             echo '~~~sh'
             echo "mise use -g github:$GITHUB_REPOSITORY@$version"

@@ -1,0 +1,155 @@
+{
+  "name": "peri-light",
+  "mode": "light",
+  "palette": {
+    "base": {
+      "bg": "#FAFAFA",
+      "fg": "$semantic.text.primary"
+    },
+    "brand": {
+      "primary": "$semantic.accent"
+    },
+    "gray": {
+      "bright": "$semantic.text.primary",
+      "muted": "$semantic.text.muted",
+      "dim": "$semantic.text.dim",
+      "dark": "$semantic.border.dim"
+    },
+    "accent": {
+      "primary": "$semantic.accent"
+    },
+    "success": {
+      "primary": "#196D31"
+    },
+    "warning": {
+      "primary": "#866103"
+    },
+    "danger": {
+      "primary": "#B52843"
+    },
+    "info": {
+      "primary": "$semantic.thinking"
+    },
+    "diff": {
+      "add": "#196D31",
+      "remove": "#B52843",
+      "hunk": "#525CA4",
+      "add_bg": "#DCF5DC",
+      "remove_bg": "#F5DCDC",
+      "add_word_bg": "#C8EBC8",
+      "remove_word_bg": "#EBC8C8"
+    }
+  },
+  "semantic": {
+    "accent": "#AB4929",
+    "accents": {
+      "primary": "$semantic.accent",
+      "user": "#2E7DE0",
+      "assistant": "#7A5DC7",
+      "reasoning": "#8A93A8",
+      "tool": "#6E7686"
+    },
+    "text": {
+      "primary": "#1E1E1E",
+      "secondary": "#4A4A4A",
+      "muted": "#787878",
+      "dim": "#C8C8C8"
+    },
+    "border": {
+      "default": "#B4B4B4",
+      "active": "$semantic.accent",
+      "dim": "#E1E1E6"
+    },
+    "status": {
+      "running": "#1E88C8",
+      "success": "#196D31",
+      "warning": "#866103",
+      "error": "#B52843"
+    },
+    "surface": {
+      "default": "#F5F5F8",
+      "raised": "#FFFFFF",
+      "sunken": "#E9E9ED",
+      "user": "#E6E6EB",
+      "popup": "#FAFAFA",
+      "selection": "#C8DCF5",
+      "cursor": "#DCDCE1"
+    },
+    "diff": {
+      "add": "#196D31",
+      "remove": "#B52843",
+      "hunk": "#525CA4",
+      "add_bg": "#DCF5DC",
+      "remove_bg": "#F5DCDC",
+      "add_word_bg": "#C8EBC8",
+      "remove_word_bg": "#EBC8C8"
+    },
+    "syntax": {
+      "command": "#9A6B00",
+      "path": "#B15C00"
+    },
+    "loading": "#93A5FF",
+    "thinking": "#525CA4",
+    "model_info": "#A0825F",
+    "bash_border": "#FD5DB1",
+    "selected_fg": "#454D99",
+    "model_accent": "#6B72C9",
+    "effort": "#B06F2E",
+    "token_context": "#3E8AB8"
+  },
+  "component": {
+    "message": {
+      "user_bg": "$semantic.surface.user",
+      "ai_prefix": "$semantic.text.primary",
+      "tool_indicator": "$semantic.status.success",
+      "reasoning": "$semantic.thinking"
+    },
+    "input": {
+      "border": "$semantic.text.muted",
+      "border_loading": "$semantic.text.muted",
+      "cursor_fg": "$palette.base.bg",
+      "cursor_bg": "$semantic.text.primary",
+      "prompt": "$semantic.text.muted",
+      "prompt_loading": "$semantic.text.muted",
+      "continuation": "$semantic.text.dim",
+      "placeholder": "$semantic.text.muted",
+      "session_title_palette": ["#D2E6D7", "#EBD2D2", "#C8E6D2", "#F0D7CD", "#CDDCF0", "#EBDCC8", "#DCCDEB", "#C8E1EB"]
+    },
+    "panel": {
+      "border": "$semantic.accent",
+      "title": "$semantic.text.primary",
+      "row_selected": "$semantic.selected_fg",
+      "min_height": "8",
+      "max_height": "28"
+    },
+    "popup": {
+      "bg": "$semantic.surface.popup",
+      "border": "$semantic.thinking",
+      "action_primary": "$semantic.accent",
+      "selected_fg": "$semantic.selected_fg",
+      "modal_max_width": "90",
+      "modal_max_height": "28",
+      "inline_height": "10"
+    },
+    "statusbar": {
+      "text": "$semantic.text.primary",
+      "muted": "$semantic.text.muted",
+      "dim": "$semantic.text.dim",
+      "mode_accept_edit": "$semantic.thinking",
+      "mode_auto": "$semantic.status.warning",
+      "mode_bypass": "$semantic.status.error",
+      "resource_good": "$semantic.status.success",
+      "resource_warn": "$semantic.status.warning",
+      "resource_bad": "$semantic.status.error"
+    },
+    "markdown": {
+      "text": "$semantic.text.primary",
+      "code": "#866103",
+      "quote": "$semantic.text.muted"
+    },
+    "scrollbar": {
+      "thumb": "$semantic.text.muted",
+      "track": "$semantic.text.dim"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+Hoppscotch terminal UI incorporates components from Peri
+https://github.com/KonghaYao/peri/tree/c7a0879095bfc01e57789583474e448a3689b592
+Copyright The Peri contributors. Licensed under Apache-2.0 (see PERI-LICENSE).
+
+peri-theme/themes/{dark,light}.json are included unchanged.
+peri-tui-components/src/{button,tabs,scrollbar}.rs are adapted into the
+TypeScript controls in src/terminal/widgets.ts. The port uses Hoppscotch's
+ANSI canvas, input routing and focus handling in place of Ratatui.
